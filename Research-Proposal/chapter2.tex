@@ -1,0 +1,48 @@
+This chapter reviews star decompositions, the central star decomposition of Caay and Maza (2025) and its connection to orientations, the star number, graph polynomials and their roots, and binomial coefficients, and ends with a synthesis that identifies the research gap addressed by this study.
+
+
+\section{Star Decompositions of Graphs}
+
+
+A star is a complete bipartite graph $K_{1,m}$, consisting of one center joined to m leaves, and a star decomposition of a graph is a partition of its edge set into stars. The basic terminology of graphs used here follows Chartrand and Zhang (2012).
+
+Earlier studies examined when a graph can be decomposed into stars of specified sizes. Cain (1974) studied decompositions of complete graphs into stars of equal size, while Tarsi (1981) gave a sufficient minimum-degree condition for decomposing a simple graph into stars of prescribed sizes. For multigraphs, deciding whether a decomposition into stars of one fixed size exists is NP-complete (Priesler \& Tarsi, 2005), which supports beginning with a simple class of graphs. In contrast to these existence results, the present study counts the central star decompositions of a path according to the number of distinct centers.
+
+\section{Central Star Decompositions}
+
+
+Caay and Maza (2025) introduced the central star decomposition of a graph, a decomposition of its edge set into stars in which no two stars have the same center. They explained that when several stars in a decomposition share the same center, these stars can be combined into a single star, so the decomposition has distinct centers. Using Hall's Marriage Theorem (Hall, 1935), which states that a finite family of sets has a system of distinct representatives if and only if the union of any k of the sets contains at least k elements, they established a necessary and sufficient condition for a graph to have a central star decomposition with prescribed star sizes. They also determined the conditions under which a complete graph can be decomposed into copies of a single star.
+
+Caay and Maza (2025) further showed that central star decompositions and orientations of a graph correspond to each other. Directing every edge away from the center of the star that contains it gives an orientation, and every orientation arises in this way. Under this correspondence, the number of edges in each star is equal to the outdegree of its center, and a graph G has exactly $2^{|E(G)|}$ central star decompositions. They also observed that the set of centers in a central star decomposition forms a dominating set, although not every dominating set can serve as the set of centers. This led them to suggest further studies on the sets of centers and on extending their results from complete graphs to arbitrary regular graphs.
+
+It follows that the centers are the vertices of positive outdegree, while a vertex of outdegree zero, called a sink, is not a center. Hwang et al. (2020) introduced the acyclic orientation polynomial, whose univariate specialization counts acyclic orientations by their number of sinks. Every orientation of a path is acyclic, so for paths this polynomial and the CSD polynomial record the same counts with complementary exponents. For example, their sink-counting polynomial for $P_{3}$ is $3t+t^2$, while its CSD polynomial is $x+3x^2$.
+
+
+\section{The Star Number}
+
+
+Lin and Shyu (2006) determined the star number of complete multigraphs, where the star number of a graph is the minimum number of stars needed to decompose its edges. Since stars with a common center can be merged, every star decomposition with s stars yields a central star decomposition with at most s centers, and every central star decomposition with c centers is a star decomposition into c stars. Hence, the star number of a graph equals the least number of centers of its central star decompositions, which is the lowest power of x in its CSD polynomial and therefore the multiplicity of $x=0$ as a root of that polynomial. The star number, however, records only this least value and not how many decompositions have each number of centers.
+
+
+\section{Graph Polynomials and Their Roots}
+
+
+Graph polynomials organize counts associated with graphs. Farrell (1979) introduced star polynomials, which are built from spanning subgraphs whose components are stars. These components are vertex-disjoint and need not include every edge of the graph. In contrast, a central star decomposition partitions all edges into stars with distinct centers, while allowing the stars to share vertices. Moreover, the CSD polynomial counts decompositions rather than sets of vertices, so different decompositions with the same set of centers are counted separately, as specified in the scope of this study.
+
+The roots of a graph polynomial can also carry information about the graph. In his introduction to chromatic polynomials, Read (1968) showed that the smallest power of the variable with a nonzero coefficient in the chromatic polynomial of a graph is the number of components of the graph. In other words, the multiplicity of 0 as a root of the chromatic polynomial records a structural property of the graph. In the same way, the multiplicity of $x=0$ as a root of the CSD polynomial records the least number of centers of a central star decomposition, which is the subject of the second question of this study.
+
+
+\section{Binomial Coefficients and Integer Sequences}
+
+
+The preliminary results of this study involve binomial coefficients and their standard identities, particularly Pascal's rule and the symmetry property $\binom nr=\binom n{n-r}$ (Graham et al., 1994; Hammack, 2018). The numbers $\binom n1,\binom n3,\binom n5,\ldots$, which are the entries in row n of Pascal's triangle with odd lower indices, are listed in the On-Line Encyclopedia of Integer Sequences as sequence A034867 (OEIS Foundation Inc., n.d.). The OEIS entry also mentions a connection between these numbers and the orientations of a path graph counted according to the number of sinks, which is related to the correspondence discussed in Section 2.2. These are the same numbers that appear as coefficients in the preliminary results presented in Chapter 3, where Pascal's triangle is used to describe them.
+
+
+\section{Synthesis}
+
+
+The reviewed literature shows that star decompositions have been studied mainly in terms of existence (Cain, 1974; Tarsi, 1981), and that deciding whether a multigraph has a decomposition into stars of one fixed size is NP-complete (Priesler \& Tarsi, 2005), which supports beginning with a simple class of graphs.
+
+Caay and Maza (2025) introduced central star decompositions, characterized their existence using Hall's Marriage Theorem (Hall, 1935), and showed that they correspond to orientations in which the centers are exactly the vertices of positive outdegree. Through this correspondence, counts of orientations by their number of sinks become relevant (Hwang et al., 2020). Star polynomials (Farrell, 1979) and chromatic polynomials (Read, 1968) show how graph polynomials organize counts and how the multiplicity of the root 0 can carry structural information, while binomial coefficients (Graham et al., 1994; Hammack, 2018) provide the tools for describing such counts.
+
+No reviewed study explicitly presents the number of central star decompositions of a path for each number of distinct centers. These counts can be recovered from sink counts (Section 2.2), but the star number (Lin \& Shyu, 2006) gives only the least number of centers, and the related orientation counts for paths (Hwang et al., 2020; OEIS Foundation Inc., n.d.) have not been examined within the framework of central star decompositions, nor has the multiplicity of $x=0$ as a root of such a polynomial. This study addresses this gap by introducing the CSD polynomial, computing it for $P_{2}$ to $P_{20}$, and formulating conjectures on its coefficients and on the multiplicity of its root $x=0$.
