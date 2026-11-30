@@ -1,0 +1,123 @@
+% ================= Format matched to the group's original Chapter 1 =================
+% A4 · Times 12 pt · 1.5 line spacing (18 pt line pitch) · left 1.5 in, other margins 1 in
+% first-line indent 32 pt (about 0.45 in) · 6 pt after paragraphs · page number centered at bottom
+\documentclass[12pt]{article}
+\usepackage[a4paper, left=1.5in, right=1in, top=1in, bottom=1in, footskip=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}            % Times New Roman look (text and math)
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{setspace}
+\setstretch{1.25}                % 12 pt Times with 1.25 stretch = 18 pt line pitch (Google Docs "1.5")
+\usepackage{indentfirst}
+\setlength{\parindent}{32pt}
+\setlength{\parskip}{6pt}
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=0.45in, labelsep=0.6em, itemsep=4pt, topsep=4pt}
+\setlist[itemize]{leftmargin=0.45in, itemsep=2pt, topsep=4pt}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, labelsep=period, justification=centering}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\pagestyle{plain}
+\emergencystretch=1.5em
+\newcommand{\Pcsd}[1]{P_{\mathrm{CSD}}(#1;x)}
+% chapter heading exactly like the original: two centered bold lines
+\newcommand{\chapterhead}[2]{{\centering\textbf{Chapter #1}\par\textbf{#2}\par}\vspace{-4pt}}
+% APA-style hanging-indent reference list
+\newenvironment{references}{\section*{References}\begin{singlespace}\begin{list}{}{\leftmargin=0.5in \itemindent=-0.5in \itemsep=8pt \parsep=0pt}}{\end{list}\end{singlespace}}
+
+
+
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+\usepackage{listings}
+\begin{document}
+
+% =============================================================
+% TITLE PAGE (same layout as the original)
+% =============================================================
+\begin{titlepage}
+\centering
+\setstretch{1.25}
+\IfFileExists{pup_logo.png}{\includegraphics[width=62pt]{pup_logo.png}}{}\par
+\vspace{38pt}
+{\fontsize{14}{17}\selectfont\bfseries POLYTECHNIC UNIVERSITY OF THE PHILIPPINES}\par
+\vspace{58pt}
+{\fontsize{14}{20}\selectfont\bfseries Polynomial Representation of Central Star Decomposition of \\ Path Graphs}\par
+\vspace{36pt}
+An undergraduate thesis\\
+submitted to the Faculty of the\par
+\vspace{6pt}
+{\bfseries Department of Mathematics and Statistics\\
+College of Science\\
+Polytechnic University of the Philippines\\
+Sta.\ Mesa, Manila}\par
+\vspace{42pt}
+AS PARTIAL FULFILLMENT OF THE\\
+REQUIREMENTS FOR THE DEGREE\\
+BACHELOR OF SCIENCE IN MATHEMATICS\par
+\vspace{42pt}
+{\bfseries by}\par
+\vspace{0.05pt}
+{\bfseries Cornelio, Joshua Anjelo\\
+Juane, John Mark\\
+Maribbay, Christine Alvernia\\
+Verana, Jan Lanz Peniel}\par
+\vfill
+
+   2026
+
+\end{titlepage}
+
+% =============================================================
+% CHAPTER 1
+% =============================================================
+
+
+\setcounter{page}{1}
+\renewcommand{\thesection}{1.\arabic{section}}
+\renewcommand{\thefigure}{1.\arabic{figure}}
+\chapterhead{1}{INTRODUCTION}
+\input{chapter1}
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\thesection}{2.\arabic{section}}
+\chapterhead{2}{REVIEW OF RELATED LITERATURE AND STUDIES}
+\input{chapter2}
+\clearpage
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\renewcommand{\thesection}{3.\arabic{section}}
+\renewcommand{\thefigure}{3.\arabic{figure}}
+\renewcommand{\thetable}{3.\arabic{table}}
+\renewcommand{\thedefinition}{3.\arabic{definition}}
+\renewcommand{\theexample}{3.\arabic{example}}
+\renewcommand{\thelemma}{3.\arabic{lemma}}
+\renewcommand{\thetheorem}{3.\arabic{theorem}}
+\renewcommand{\theconjecture}{3.\arabic{conjecture}}
+\renewcommand{\theremark}{3.\arabic{remark}}
+\chapterhead{3}{METHODOLOGY AND THEORETICAL NECESSITIES}
+\input{chapter3}
+\clearpage
+\input{references}
+\clearpage
+\section*{Appendix A. Python Program}
+\lstinputlisting[language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true]{csd.py}
+\end{document}
