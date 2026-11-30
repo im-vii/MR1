@@ -3,12 +3,14 @@ name: Build Research Proposal
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'Research-Proposal/**'
+      - '!Research-Proposal/Research-Proposal.pdf'
       - '.github/workflows/main.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -34,3 +36,15 @@ jobs:
         with:
           name: MR1-Research-Proposal
           path: Research-Proposal/main.pdf
+
+      - name: Publish PDF to repository
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp Research-Proposal/main.pdf Research-Proposal/Research-Proposal.pdf
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f Research-Proposal/Research-Proposal.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update compiled research proposal PDF'
+            git push origin HEAD:main
+          fi
