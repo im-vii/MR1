@@ -1,0 +1,53 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{amsmath}
+\definecolor{maroon}{RGB}{111,29,48}
+\setbeamercolor{structure}{fg=maroon}
+\setbeamercolor{title}{fg=maroon}
+\setbeamercolor{block title}{fg=white,bg=maroon}
+\setbeamercolor{block body}{fg=black,bg=maroon!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\title{Polynomial Representation of Central Star Decomposition of Path Graphs}
+\subtitle{Research Proposal}
+\author{\small Joshua Anjelo Cornelio\\John Mark Juane\\Christine Alvernia Maribbay\\Jan Lanz Peniel Verana}
+\institute{Department of Mathematics and Statistics\\Polytechnic University of the Philippines}
+\date{2026}
+\newcommand{\Pcsd}[1]{P_{\mathrm{CSD}}(#1;x)}
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}{Statement of the Problem}
+This study seeks to answer the following questions.
+\medskip
+\begin{enumerate}
+\item What are the CSD polynomials $\Pcsd{P_n}$ of the path graphs $P_n$ for $2\le n\le20$?
+\bigskip
+\item What is the multiplicity of $x=0$ as a root of $\Pcsd{P_n}$ for $2\le n\le20$?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Conjecture 3.1}
+\begin{block}{Path formula}
+For every integer $n\ge2$,
+\[
+\Pcsd{P_n}=\sum_{j=0}^{\lfloor(n-1)/2\rfloor}
+\binom{n}{2j+1}x^{n-j-1}.
+\]
+\end{block}
+\medskip
+For each $j=0,\ldots,\lfloor(n-1)/2\rfloor$, the coefficient $\binom{n}{2j+1}$ counts the decompositions with exactly $n-j-1$ centers.
+\end{frame}
+
+\begin{frame}{Conjecture 3.2}
+\begin{block}{Multiplicity of the root zero}
+For every integer $n\ge2$, zero is a root of $\Pcsd{P_n}$ of multiplicity
+\[
+\left\lfloor\frac n2\right\rfloor.
+\]
+\end{block}
+\end{frame}
+\end{document}
