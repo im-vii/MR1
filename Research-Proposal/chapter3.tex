@@ -1,0 +1,276 @@
+This chapter presents the theoretical necessities of the study, the methodology used to obtain the central star decomposition (CSD) polynomials of path graphs, and the preliminary results. Section 3.1 gives the definitions, lemmas, and theorem on which the computations rest. Section 3.2 describes the hand computation and the Python program, which is the main computational tool of the study. Section 3.3 presents the polynomials of $P_2$ to $P_{20}$ produced by the program, the multiplicity of $x=0$ as a root of each, and the two conjectures that these results suggest. All results are reported for $2\le n\le20$ only.
+
+\section{Theoretical Necessities}
+This section presents the concepts used in the study.
+
+\begin{definition}[Chartrand \& Zhang, 2012]
+A graph $G$ consists of a finite nonempty set $V(G)$ of objects called vertices and a set $E(G)$ of two-element subsets of $V(G)$ called edges. The edge $\{u,v\}$ is written $uv$, and $u$ and $v$ are its endpoints. The degree of a vertex is the number of edges that have it as an endpoint.
+\end{definition}
+\begin{example}
+Consider $V(G)=\{a,b,c\}$ and $E(G)=\{ab,bc\}$. Then $\deg(a)=1$, $\deg(b)=2$, and $\deg(c)=1$.
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\v in {0/a,1.5/b,3/c} \node[circle,draw,inner sep=2pt,label=below:$\v$] (\v) at (\i,0) {};
+\draw (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{definition}
+For $n\ge2$, the path graph $P_n$ has vertex set $V(P_n)=\{v_1,\ldots,v_n\}$ and edge set $E(P_n)=\{e_1,\ldots,e_{n-1}\}$, where $e_k=v_kv_{k+1}$ for $1\le k\le n-1$. Its end vertices have degree 1 and every other vertex has degree 2.
+\end{definition}
+\begin{example}
+The path $P_5$ has five vertices and four edges.
+\begin{center}
+\begin{tikzpicture}
+\foreach \i in {1,...,5} \node[circle,draw,inner sep=2pt,label=below:$v_\i$] (v\i) at (1.4*\i,0) {};
+\foreach \i/\j in {1/2,2/3,3/4,4/5} \draw (v\i)--node[above]{$e_\i$}(v\j);
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{definition}[Caay \& Maza, 2025; Chartrand \& Zhang, 2012]
+A star is a complete bipartite graph $K_{1,m}$, consisting of one center joined to $m$ leaves. Write $S_k(v)$ for a star of size $k$ centered at $v$, and regard the trivial graph $K_1$ as a star of size zero.
+\end{definition}
+\begin{example}
+In $P_5$, the edges $e_1$ and $e_2$ form the star $S_2(v_2)=\{e_1,e_2\}$. The single edge $e_4$ can be centered at either endpoint.
+\end{example}
+\begin{definition}[Caay \& Maza, 2025]
+A star decomposition of a graph is a partition of its edge set into stars.
+\end{definition}
+\begin{example}
+The stars $S_2(v_2)=\{e_1,e_2\}$ and $S_2(v_4)=\{e_3,e_4\}$ form a star decomposition of $P_5$. Another decomposition splits the first two edges into two stars centered at $v_2$.
+\end{example}
+\begin{definition}[Caay \& Maza, 2025]
+A central star decomposition (CSD) is a star decomposition in which every edge belongs to exactly one star and the centers of the stars are distinct.
+\end{definition}
+Throughout this study the designated center of each nonempty star is part of the decomposition. For a single edge the two choices of center are distinct.
+\begin{example}
+The decomposition $\{S_2(v_2),S_2(v_4)\}$ of $P_5$ is central, while a decomposition with two stars centered at $v_2$ is not. In $P_3$, the decompositions $\{S_1(v_1),S_1(v_2)\}$ and $\{S_1(v_2),S_1(v_3)\}$ are distinct.
+\end{example}
+\begin{definition}
+Let $D$ be a central star decomposition of $G$. A vertex $v$ is a center of $D$ if its star contains at least one edge; otherwise it is a non-center.
+\end{definition}
+\begin{example}
+The decomposition $\{S_2(v_2),S_2(v_4)\}$ of $P_5$ has two centers.
+\end{example}
+\begin{definition}
+The central star decomposition polynomial of $G$ is
+\[
+\Pcsd{G}=\sum_{i=1}^{|V(G)|}a_i(G)x^i,
+\]
+where $a_i(G)$ is the number of central star decompositions of $G$ having exactly $i$ distinct centers. Different decompositions with the same center set are counted separately.
+\end{definition}
+\begin{example}
+For $P_3$, one decomposition has one center and three have two centers. Thus $\Pcsd{P_3}=x+3x^2$.
+\end{example}
+\begin{lemma}
+In a central star decomposition each edge $uv$ belongs to the star centered at exactly one of $u$ and $v$. Conversely, assigning every edge to one endpoint determines a unique central star decomposition.
+\end{lemma}
+\begin{theorem}[Caay \& Maza, 2025]
+A graph $G$ has $2^{|E(G)|}$ central star decompositions. In particular, $P_n$ has $2^{n-1}$ decompositions, and its CSD polynomial has coefficients summing to $2^{n-1}$.
+\end{theorem}
+\begin{remark}
+A number $r$ is a root of a nonzero polynomial $f(x)$ if $f(r)=0$. Its multiplicity is the largest positive integer $m$ such that $(x-r)^m$ divides $f(x)$.
+\end{remark}
+\begin{lemma}
+If $f(x)=c_mx^m+c_{m+1}x^{m+1}+\cdots+c_dx^d$ with $m\ge1$ and $c_m\ne0$, then zero is a root of multiplicity $m$. For $\Pcsd{P_n}$ this is the least $i$ with $a_i(P_n)\ne0$.
+\end{lemma}
+\begin{example}
+$\Pcsd{P_5}=x^2+10x^3+5x^4=x^2(1+10x+5x^2)$. Hence zero has multiplicity 2.
+\end{example}
+
+\section{Methodology}
+This study is a descriptive and exploratory study in pure mathematics. The central star decompositions of $P_2$ to $P_5$ are first listed and counted by hand. The same procedure is then carried out by a Python program for $P_2$ to $P_{20}$. The polynomials and the multiplicity of zero answer the two questions of the Statement of the Problem.
+
+\subsection{Hand Computation}
+\begin{enumerate}
+\item Draw $P_n$ and label its vertices and edges.
+\item List every assignment of each edge $e_k$ to either $v_k$ or $v_{k+1}$.
+\item Form the stars from the assigned edges.
+\item Record the set of centers and its cardinality.
+\item Group decompositions by number of centers and use their counts as coefficients. Check that the counts sum to $2^{n-1}$.
+\end{enumerate}
+For example, in $P_4$, assigning $e_1$ to $v_1$ and $e_2,e_3$ to $v_3$ produces two centers. Assigning all edges to their right endpoints produces three centers.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\foreach \a/\b/\c/\d/\e in {0/0/1/2/2,4.5/0/1/3/2,0/-1.6/2/2/1,4.5/-1.6/2/3/2}{
+\begin{scope}[shift={(\a,\b)}]
+\foreach \i in {1,2,3} \node[circle,draw,inner sep=2pt,label=below:$v_\i$] (v\i) at (\i,0) {};
+\draw[blue,thick] (v1)--(v2);
+\ifnum\c=\d \draw[blue,thick] (v2)--(v3);\else \draw[red,thick] (v2)--(v3);\fi
+\fill (v\c) circle (2pt); \fill (v\d) circle (2pt);
+\node[above] at (2,0.2) {\e\ center(s)};
+\end{scope}}
+\end{tikzpicture}
+\caption{The four central star decompositions of $P_3$.}
+\end{figure}
+\begin{table}[ht]
+\centering\small
+\caption{All central star decompositions of $P_4$.}
+\begin{tabular}{rccclr}
+\toprule
+No. & $e_1$ & $e_2$ & $e_3$ & Resulting stars & Centers\\
+\midrule
+1 & $v_1$ & $v_2$ & $v_3$ & $S_1(v_1), S_1(v_2), S_1(v_3)$ & 3\\
+2 & $v_1$ & $v_2$ & $v_4$ & $S_1(v_1), S_1(v_2), S_1(v_4)$ & 3\\
+3 & $v_1$ & $v_3$ & $v_3$ & $S_1(v_1), S_2(v_3)$ & 2\\
+4 & $v_1$ & $v_3$ & $v_4$ & $S_1(v_1), S_1(v_3), S_1(v_4)$ & 3\\
+5 & $v_2$ & $v_2$ & $v_3$ & $S_2(v_2), S_1(v_3)$ & 2\\
+6 & $v_2$ & $v_2$ & $v_4$ & $S_2(v_2), S_1(v_4)$ & 2\\
+7 & $v_2$ & $v_3$ & $v_3$ & $S_1(v_2), S_2(v_3)$ & 2\\
+8 & $v_2$ & $v_3$ & $v_4$ & $S_1(v_2), S_1(v_3), S_1(v_4)$ & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\caption{All central star decompositions of $P_5$.}
+\begin{tabular}{rcccclr}
+\toprule
+No. & $e_1$ & $e_2$ & $e_3$ & $e_4$ & Resulting stars & Centers\\
+\midrule
+1 & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $S_1(v_1), S_1(v_2), S_1(v_3), S_1(v_4)$ & 4\\
+2 & $v_1$ & $v_2$ & $v_3$ & $v_5$ & $S_1(v_1), S_1(v_2), S_1(v_3), S_1(v_5)$ & 4\\
+3 & $v_1$ & $v_2$ & $v_4$ & $v_4$ & $S_1(v_1), S_1(v_2), S_2(v_4)$ & 3\\
+4 & $v_1$ & $v_2$ & $v_4$ & $v_5$ & $S_1(v_1), S_1(v_2), S_1(v_4), S_1(v_5)$ & 4\\
+5 & $v_1$ & $v_3$ & $v_3$ & $v_4$ & $S_1(v_1), S_2(v_3), S_1(v_4)$ & 3\\
+6 & $v_1$ & $v_3$ & $v_3$ & $v_5$ & $S_1(v_1), S_2(v_3), S_1(v_5)$ & 3\\
+7 & $v_1$ & $v_3$ & $v_4$ & $v_4$ & $S_1(v_1), S_1(v_3), S_2(v_4)$ & 3\\
+8 & $v_1$ & $v_3$ & $v_4$ & $v_5$ & $S_1(v_1), S_1(v_3), S_1(v_4), S_1(v_5)$ & 4\\
+9 & $v_2$ & $v_2$ & $v_3$ & $v_4$ & $S_2(v_2), S_1(v_3), S_1(v_4)$ & 3\\
+10 & $v_2$ & $v_2$ & $v_3$ & $v_5$ & $S_2(v_2), S_1(v_3), S_1(v_5)$ & 3\\
+11 & $v_2$ & $v_2$ & $v_4$ & $v_4$ & $S_2(v_2), S_2(v_4)$ & 2\\
+12 & $v_2$ & $v_2$ & $v_4$ & $v_5$ & $S_2(v_2), S_1(v_4), S_1(v_5)$ & 3\\
+13 & $v_2$ & $v_3$ & $v_3$ & $v_4$ & $S_1(v_2), S_2(v_3), S_1(v_4)$ & 3\\
+14 & $v_2$ & $v_3$ & $v_3$ & $v_5$ & $S_1(v_2), S_2(v_3), S_1(v_5)$ & 3\\
+15 & $v_2$ & $v_3$ & $v_4$ & $v_4$ & $S_1(v_2), S_1(v_3), S_2(v_4)$ & 3\\
+16 & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $S_1(v_2), S_1(v_3), S_1(v_4), S_1(v_5)$ & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Central star decompositions of $P_2$ to $P_5$ by number of centers.}
+\begin{tabular}{lrrrrrl}
+\toprule
+Path & 1 & 2 & 3 & 4 & Total & Polynomial\\
+\midrule
+$P_2$ & 2 & 0 & 0 & 0 & 2 & $2x$\\
+$P_3$ & 1 & 3 & 0 & 0 & 4 & $x+3x^{2}$\\
+$P_4$ & 0 & 4 & 4 & 0 & 8 & $4x^{2}+4x^{3}$\\
+$P_5$ & 0 & 1 & 10 & 5 & 16 & $x^{2}+10x^{3}+5x^{4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\subsection{Computational Methodology}
+Since $P_n$ has $2^{n-1}$ central star decompositions, hand enumeration quickly becomes impractical. The Python 3 program uses only the standard library. It enumerates the assignments independently of the conjectured formula and then compares the resulting coefficients with that formula. The complete program is given in Appendix A.
+
+\noindent\textbf{Algorithm 3.1. CSD polynomial of $P_n$ and multiplicity of zero.}
+\begin{enumerate}
+\item Initialize $a_i=0$ for $0\le i\le n$.
+\item For each choice $(r_1,\ldots,r_{n-1})$ with $r_k\in\{v_k,v_{k+1}\}$, set $C=\{r_1,\ldots,r_{n-1}\}$ and increment $a_{|C|}$.
+\item Initialize $b_i=0$ for $0\le i\le n$.
+\item For $0\le j\le\lfloor(n-1)/2\rfloor$, set $b_{n-j-1}=\binom n{2j+1}$.
+\item Compare $a_i$ and $b_i$ for every $i$.
+\item Find the least $i\ge1$ with $a_i\ne0$.
+\item Return the polynomial, agreement with the formula, and multiplicity of zero.
+\end{enumerate}
+\begin{example}
+For $P_5$, choose $r_1=r_2=v_2$ and $r_3=r_4=v_4$ (No. 11 in Table 3.2). The set of centers has size 2. After all 16 choices, the counts are $a_2=1$, $a_3=10$, and $a_4=5$. The proposed formula gives the same coefficients, and zero has multiplicity 2.
+\end{example}
+The program's counts agree with the hand computation for $P_2$ to $P_5$. For each path the counts sum to $2^{n-1}$. In total, the program counts $2^{20}-2=1{,}048{,}574$ decompositions.
+
+\section{Preliminary Results}
+\subsection{CSD Polynomials of $P_2$ to $P_{20}$}
+The following table gives the independently enumerated polynomials, with the lowest power first.
+\begin{longtable}{lrp{0.68\linewidth}}
+\caption{CSD polynomials of $P_2$ to $P_{20}$.}\\
+\toprule Path & CSDs & Polynomial\\ \midrule \endfirsthead
+\toprule Path & CSDs & Polynomial\\ \midrule \endhead
+$P_{2}$ & 2 & $2x$\\
+$P_{3}$ & 4 & $x+\allowbreak 3x^{2}$\\
+$P_{4}$ & 8 & $4x^{2}+\allowbreak 4x^{3}$\\
+$P_{5}$ & 16 & $x^{2}+\allowbreak 10x^{3}+\allowbreak 5x^{4}$\\
+$P_{6}$ & 32 & $6x^{3}+\allowbreak 20x^{4}+\allowbreak 6x^{5}$\\
+$P_{7}$ & 64 & $x^{3}+\allowbreak 21x^{4}+\allowbreak 35x^{5}+\allowbreak 7x^{6}$\\
+$P_{8}$ & 128 & $8x^{4}+\allowbreak 56x^{5}+\allowbreak 56x^{6}+\allowbreak 8x^{7}$\\
+$P_{9}$ & 256 & $x^{4}+\allowbreak 36x^{5}+\allowbreak 126x^{6}+\allowbreak 84x^{7}+\allowbreak 9x^{8}$\\
+$P_{10}$ & 512 & $10x^{5}+\allowbreak 120x^{6}+\allowbreak 252x^{7}+\allowbreak 120x^{8}+\allowbreak 10x^{9}$\\
+$P_{11}$ & 1024 & $x^{5}+\allowbreak 55x^{6}+\allowbreak 330x^{7}+\allowbreak 462x^{8}+\allowbreak 165x^{9}+\allowbreak 11x^{10}$\\
+$P_{12}$ & 2048 & $12x^{6}+\allowbreak 220x^{7}+\allowbreak 792x^{8}+\allowbreak 792x^{9}+\allowbreak 220x^{10}+\allowbreak 12x^{11}$\\
+$P_{13}$ & 4096 & $x^{6}+\allowbreak 78x^{7}+\allowbreak 715x^{8}+\allowbreak 1716x^{9}+\allowbreak 1287x^{10}+\allowbreak 286x^{11}+\allowbreak 13x^{12}$\\
+$P_{14}$ & 8192 & $14x^{7}+\allowbreak 364x^{8}+\allowbreak 2002x^{9}+\allowbreak 3432x^{10}+\allowbreak 2002x^{11}+\allowbreak 364x^{12}+\allowbreak 14x^{13}$\\
+$P_{15}$ & 16384 & $x^{7}+\allowbreak 105x^{8}+\allowbreak 1365x^{9}+\allowbreak 5005x^{10}+\allowbreak 6435x^{11}+\allowbreak 3003x^{12}+\allowbreak 455x^{13}+\allowbreak 15x^{14}$\\
+$P_{16}$ & 32768 & $16x^{8}+\allowbreak 560x^{9}+\allowbreak 4368x^{10}+\allowbreak 11440x^{11}+\allowbreak 11440x^{12}+\allowbreak 4368x^{13}+\allowbreak 560x^{14}+\allowbreak 16x^{15}$\\
+$P_{17}$ & 65536 & $x^{8}+\allowbreak 136x^{9}+\allowbreak 2380x^{10}+\allowbreak 12376x^{11}+\allowbreak 24310x^{12}+\allowbreak 19448x^{13}+\allowbreak 6188x^{14}+\allowbreak 680x^{15}+\allowbreak 17x^{16}$\\
+$P_{18}$ & 131072 & $18x^{9}+\allowbreak 816x^{10}+\allowbreak 8568x^{11}+\allowbreak 31824x^{12}+\allowbreak 48620x^{13}+\allowbreak 31824x^{14}+\allowbreak 8568x^{15}+\allowbreak 816x^{16}+\allowbreak 18x^{17}$\\
+$P_{19}$ & 262144 & $x^{9}+\allowbreak 171x^{10}+\allowbreak 3876x^{11}+\allowbreak 27132x^{12}+\allowbreak 75582x^{13}+\allowbreak 92378x^{14}+\allowbreak 50388x^{15}+\allowbreak 11628x^{16}+\allowbreak 969x^{17}+\allowbreak 19x^{18}$\\
+$P_{20}$ & 524288 & $20x^{10}+\allowbreak 1140x^{11}+\allowbreak 15504x^{12}+\allowbreak 77520x^{13}+\allowbreak 167960x^{14}+\allowbreak 167960x^{15}+\allowbreak 77520x^{16}+\allowbreak 15504x^{17}+\allowbreak 1140x^{18}+\allowbreak 20x^{19}$\\
+\bottomrule
+\end{longtable}
+Reading the coefficients from the highest power down and comparing them with Pascal's triangle shows that they are the entries of row $n$ with odd lower indices.
+\begin{table}[ht]
+\centering\small
+\caption{Coefficients compared with Pascal's triangle.}
+\begin{tabular}{rll}
+\toprule $n$ & Coefficients & Odd lower indices\\ \midrule
+2 & 2 & $\binom{2}{1}$\\
+3 & 3, 1 & $\binom{3}{1}, \binom{3}{3}$\\
+4 & 4, 4 & $\binom{4}{1}, \binom{4}{3}$\\
+5 & 5, 10, 1 & $\binom{5}{1}, \binom{5}{3}, \binom{5}{5}$\\
+6 & 6, 20, 6 & $\binom{6}{1}, \binom{6}{3}, \binom{6}{5}$\\
+7 & 7, 35, 21, 1 & $\binom{7}{1}, \binom{7}{3}, \binom{7}{5}, \binom{7}{7}$\\
+8 & 8, 56, 56, 8 & $\binom{8}{1}, \binom{8}{3}, \binom{8}{5}, \binom{8}{7}$\\
+9 & 9, 84, 126, 36, 1 & $\binom{9}{1}, \binom{9}{3}, \binom{9}{5}, \binom{9}{7}, \binom{9}{9}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{conjecture}[Path formula]
+For every integer $n\ge2$,
+\[
+\Pcsd{P_n}=\sum_{j=0}^{\lfloor(n-1)/2\rfloor}\binom n{2j+1}x^{n-j-1}.
+\]
+That is, $\binom n{2j+1}$ central star decompositions of $P_n$ have exactly $n-j-1$ centers.
+\end{conjecture}
+
+The counted coefficients agree with the conjectured formula for $2\le n\le20$. No general proof is claimed.
+
+\subsection{Multiplicity of $x=0$ as a Root}
+The lowest nonzero term of the polynomial determines the multiplicity of zero.
+\begin{longtable}{rccc}
+\caption{Lowest term and multiplicity of zero.}\\
+\toprule $n$ & Lowest term & $m$ & $\lfloor n/2\rfloor$\\ \midrule \endfirsthead
+\toprule $n$ & Lowest term & $m$ & $\lfloor n/2\rfloor$\\ \midrule \endhead
+2 & $2x$ & 1 & 1\\
+3 & $x$ & 1 & 1\\
+4 & $4x^{2}$ & 2 & 2\\
+5 & $x^{2}$ & 2 & 2\\
+6 & $6x^{3}$ & 3 & 3\\
+7 & $x^{3}$ & 3 & 3\\
+8 & $8x^{4}$ & 4 & 4\\
+9 & $x^{4}$ & 4 & 4\\
+10 & $10x^{5}$ & 5 & 5\\
+11 & $x^{5}$ & 5 & 5\\
+12 & $12x^{6}$ & 6 & 6\\
+13 & $x^{6}$ & 6 & 6\\
+14 & $14x^{7}$ & 7 & 7\\
+15 & $x^{7}$ & 7 & 7\\
+16 & $16x^{8}$ & 8 & 8\\
+17 & $x^{8}$ & 8 & 8\\
+18 & $18x^{9}$ & 9 & 9\\
+19 & $x^{9}$ & 9 & 9\\
+20 & $20x^{10}$ & 10 & 10\\
+\bottomrule
+\end{longtable}
+In every row the multiplicity equals $\lfloor n/2\rfloor$.
+\begin{conjecture}[Multiplicity of the root zero]
+For every integer $n\ge2$, zero is a root of $\Pcsd{P_n}$ of multiplicity $\lfloor n/2\rfloor$.
+\end{conjecture}
+The conjecture is checked for $2\le n\le20$ only.
+
+\subsection{Summary}
+The hand computation and the Python program give the CSD polynomials of $P_2$ to $P_{20}$ and their multiplicities of zero. These answer the two questions of the Statement of the Problem. The two conjectures are supported by computations within the scope of the study; general proofs are left for future research.
