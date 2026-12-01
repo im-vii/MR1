@@ -64,7 +64,9 @@
 \newcommand{\pathpic}[3]{\begin{tikzpicture}[scale=.85,every node/.style={font=\scriptsize}]
 \foreach \i in {1,...,#1}{\node[circle,draw,fill=white,inner sep=2.5pt,label=below:$v_{\i}$] (v\i) at (\i,0) {};}
 \foreach \a/\b/\c in {#2}{\draw[\c,very thick] (v\a)--(v\b);}
+\if\relax\detokenize{#3}\relax\else
 \foreach \i in {#3}{\fill[black] (v\i) circle (2.5pt);}
+\fi
 \end{tikzpicture}}
 \begin{document}
 {\setbeamertemplate{footline}{}
@@ -183,7 +185,7 @@ A partition of the edge set into stars.
 \end{frame}
 
 \begin{frame}{Central Star Decomposition}
-A star decomposition in which the designated centers are distinct.
+A partition of the edge set into stars with distinct designated centers.
 \begin{center}
 $P_5$\\[3pt]
 \pathpic{5}{1/2/black,2/3/black,3/4/black,4/5/black}{}\\[5pt]
@@ -238,6 +240,7 @@ $\Pcsd{P_n}$ add up to $2^{n-1}$.
 
 \begin{frame}{Research Methodology}
 \begin{center}
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
   box/.style={rectangle, rounded corners=4pt, draw=pupmaroon, line width=1pt, fill=softmaroon,
               text width=2.05cm, minimum height=1.55cm, align=center, font=\small},
@@ -248,7 +251,7 @@ $\Pcsd{P_n}$ add up to $2^{n-1}$.
   \node[box, right=0.4cm of c] (d) {\textbf{Compare}\\with the formula};
   \node[box, right=0.4cm of d, fill=softgold, draw=pupgold!80!black] (e) {\textbf{Conjectures}\\3.1 and 3.2};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
-\end{tikzpicture}
+\end{tikzpicture}}
 \end{center}
 \vspace{10pt}
 \begin{itemize}\setlength{\itemsep}{5pt}
@@ -400,7 +403,7 @@ Computationally verified for $2\le n\le20$.
 \end{axis}
 \end{tikzpicture}
 \end{center}
-\small By Lemma 3.2, the multiplicity is the lowest nonzero exponent: the least number of centers in a CSD.
+\small By Lemma 3.2, the multiplicity is the smallest exponent with nonzero coefficient: the minimum number of distinct centers.
 \end{frame}
 
 \begin{frame}{Conjecture 3.2}
@@ -432,7 +435,7 @@ $\sum_j\binom{n}{2j+1}x^{n-j-1}$ (Conjecture 3.1, computationally verified).
 \begin{itemize}
 \item Discuss the results for each question and the observed patterns.
 \item Relate them to the literature (star number, Read, Hwang et al.).
-\item Consider general proofs of the conjectures in subsequent work.
+\item Investigate the conjectures for all path orders in subsequent work.
 \item Recommend studying the other roots and other graph classes (cycles, trees, complete graphs).
 \end{itemize}
 \end{exampleblock}
