@@ -1,0 +1,654 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+
+% ---------------- colors and theme ----------------
+\definecolor{pupmaroon}{RGB}{128,0,0}
+\definecolor{pupgold}{RGB}{230,170,20}
+\definecolor{softgold}{RGB}{253,244,220}
+\definecolor{softmaroon}{RGB}{248,235,235}
+\definecolor{darkgray}{RGB}{60,60,60}
+\usecolortheme[named=pupmaroon]{structure}
+\setbeamercolor{frametitle}{fg=white,bg=pupmaroon}
+\setbeamercolor{title}{fg=pupmaroon}
+\setbeamercolor{block title}{fg=white,bg=pupmaroon}
+\setbeamercolor{block body}{bg=softmaroon}
+\setbeamercolor{block title example}{fg=black,bg=pupgold}
+\setbeamercolor{block body example}{bg=softgold}
+\setbeamercolor{block title alerted}{fg=white,bg=darkgray}
+\setbeamercolor{block body alerted}{bg=black!5}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{goldbar}{bg=pupgold}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.6cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt,dp=0pt]{goldbar}\end{beamercolorbox}
+  \vspace{4pt}}
+\setbeamertemplate{footline}{%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1ex,leftskip=0.4cm,rightskip=0.4cm]{normal text}%
+    \tiny\color{gray}Polynomial Representation of Central Star Decomposition of Path Graphs\hfill\insertframenumber
+  \end{beamercolorbox}}}
+
+\newcommand{\Pcsd}[1]{P_{\mathrm{CSD}}(#1;x)}
+\lstset{language=Python, basicstyle=\ttfamily\scriptsize, frame=single, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, upquote=true, commentstyle=\color{gray}\itshape, keywordstyle=\color{pupmaroon}\bfseries}
+\tikzset{
+  v/.style={circle, draw, fill=white, inner sep=2pt},
+  c/.style={circle, draw, fill=black, inner sep=2pt},
+  sA/.style={line width=2.4pt, draw=pupmaroon},
+  sB/.style={line width=2.4pt, draw=pupgold}}
+
+\title{Polynomial Representation of Central Star Decomposition of Path Graphs}
+\subtitle{Undergraduate Thesis Proposal}
+\author{Cornelio, Joshua Anjelo \and Juane, John Mark \and Maribbay, Christine Alvernia \and Verana, Jan Lanz Peniel}
+\institute{Department of Mathematics and Statistics, College of Science\\Polytechnic University of the Philippines}
+\date{2026}
+
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\pathpic}[3]{\begin{tikzpicture}[scale=.85,every node/.style={font=\scriptsize}]
+\foreach \i in {1,...,#1}{\node[circle,draw,fill=white,inner sep=2.5pt,label=below:$v_{\i}$] (v\i) at (\i,0) {};}
+\foreach \a/\b/\c in {#2}{\draw[\c,very thick] (v\a)--(v\b);}
+\foreach \i in {#3}{\fill[black] (v\i) circle (2.5pt);}
+\end{tikzpicture}}
+\begin{document}
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\begin{center}
+\IfFileExists{pup-logo.png}{\includegraphics[width=1.4cm]{pup-logo.png}\\[6pt]}{}
+{\Large\bfseries\color{pupmaroon} Polynomial Representation of\\ Central Star Decomposition of Path Graphs}\\[4pt]
+{\color{pupgold}\rule{0.55\textwidth}{1.5pt}}\\[6pt]
+{\small Undergraduate Thesis Proposal}\\[10pt]
+{\small Cornelio, Joshua Anjelo \quad Juane, John Mark\\ Maribbay, Christine Alvernia \quad Verana, Jan Lanz Peniel}\\[10pt]
+{\footnotesize Department of Mathematics and Statistics, College of Science\\
+Polytechnic University of the Philippines, Sta.\ Mesa, Manila \quad$\cdot$\quad 2026}
+\end{center}
+\end{frame}
+}
+
+\begin{frame}{Background of the Study}
+\begin{itemize}
+\item A \textbf{star} $K_{1,m}$ is one \emph{center} joined to $m$ leaves.
+\item A \textbf{star decomposition} splits all edges of a graph into stars.
+\item Caay and Maza (2025): a \textbf{central star decomposition (CSD)} is a star decomposition in which
+\textbf{no two stars have the same center}.
+\end{itemize}
+\vspace{6pt}
+\begin{center}
+\begin{tikzpicture}[scale=.95, every node/.append style={transform shape}]
+  \foreach \i in {1,...,4} \node[v] (a\i) at (\i*1.4-1.4,0) {};
+  \foreach \i in {1,...,4} \node[below=2pt] at (a\i) {\small $v_{\i}$};
+  \draw[thick] (a1)--(a2)--(a3)--(a4);
+  \node at (2.1,-1.0) {\small (a) The path $P_4$};
+  \begin{scope}[xshift=6.6cm]
+    \node[v] (b1) at (0,0) {}; \node[c] (b2) at (1.4,0) {};
+    \node[c] (b3) at (2.8,0) {}; \node[v] (b4) at (4.2,0) {};
+    \foreach \i in {1,...,4} \node[below=2pt] at (b\i) {\small $v_{\i}$};
+    \draw[sA] (b1)--(b2)--(b3); \draw[sB] (b3)--(b4);
+    \node[c] at (1.4,0) {}; \node[c] at (2.8,0) {};
+    \node at (2.1,-1.0) {\small (b) A CSD with centers $\{v_2, v_3\}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{2pt}
+{\small Same color = one star; filled vertices = centers.}
+\end{frame}
+
+\begin{frame}{Research Gap and Motivation}
+
+\begin{columns}[T]
+\begin{column}{.48\textwidth}
+\begin{block}{Related studies}
+\begin{itemize}
+\item Central star decomposition and its orientation correspondence (Caay \& Maza, 2025).
+\item Acyclic orientations counted by sinks (Hwang et al., 2020).
+\item Star number, the minimum number of stars (Lin \& Shyu, 2006).
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{exampleblock}{Present study}
+Represent CSDs of path graphs by their number of distinct centers and investigate the multiplicity of zero.
+\end{exampleblock}
+For paths, the number of centers and the number of sinks have complementary counts. Our focus is the CSD interpretation.
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Statement of the Problem}
+This study aims to investigate the polynomial representation of central star decompositions of path graphs based on
+the number of distinct centers. Specifically:
+\vspace{10pt}
+\begin{block}{Question 1}
+What are the CSD polynomials $\Pcsd{P_n}$ of the path graphs $P_n$ for $2\le n\le 20$?
+\end{block}
+\vspace{4pt}
+\begin{block}{Question 2}
+What is the multiplicity of $x=0$ as a root of $\Pcsd{P_n}$ for $2\le n\le 20$?
+\end{block}
+\end{frame}
+
+\begin{frame}{Significance, Scope and Limitations}
+
+\begin{block}{Significance}
+The polynomial records the distribution of CSDs by number of distinct centers. Its lowest nonzero exponent identifies the minimum number of centers.
+\end{block}
+\begin{itemize}
+\item Finite, simple path graphs $P_n$, $2\le n\le20$.
+\item Only centers of nonempty stars are counted.
+\item Different decompositions with the same center set are counted separately.
+\item Hand computation: $P_2$ to $P_5$; Python enumeration: $P_2$ to $P_{20}$.
+\item Only the root $x=0$ is studied; general patterns are stated as conjectures.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Theoretical Necessities}
+\begin{columns}[T]
+\column{.52\textwidth}
+\textbf{Path graph}\\
+A graph with consecutive vertices joined in a sequence.
+\begin{center}
+\pathpic{4}{1/2/black,2/3/black,3/4/black}{}
+\end{center}
+\column{.45\textwidth}
+\textbf{Star graph}\\
+A graph $K_{1,k}$ with one designated center and $k$ leaves.
+\begin{center}
+\begin{tikzpicture}
+\node[circle,fill=pupmaroon,inner sep=3pt] (c) at (0,0) {};
+\foreach \a in {30,150,270}{\node[circle,draw,inner sep=2.5pt] (l\a) at (\a:.75) {}; \draw (c)--(l\a);}
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\begin{block}{Star decomposition}
+A partition of the edge set into stars.
+\end{block}
+\end{frame}
+
+\begin{frame}{Central Star Decomposition}
+A star decomposition in which the designated centers are distinct.
+\begin{center}
+$P_5$\\[3pt]
+\pathpic{5}{1/2/black,2/3/black,3/4/black,4/5/black}{}\\[5pt]
+$\downarrow$\\[5pt]
+\pathpic{5}{1/2/pupmaroon,2/3/pupmaroon,3/4/pupgold,4/5/pupgold}{2,4}
+\end{center}
+\[
+D=\{S_2(v_2),S_2(v_4)\},\qquad |C(D)|=2.
+\]
+\centering\small Filled vertices indicate designated centers.
+\end{frame}
+
+\begin{frame}{CSD Polynomial}
+\[
+\Pcsd{G}=\sum_{i=1}^{|V(G)|}a_i(G)x^i
+\]
+\small $a_i(G)$ counts decompositions with exactly $i$ distinct centers.
+\begin{columns}
+\column{.48\textwidth}\centering
+\pathpic{3}{1/2/pupmaroon,2/3/pupgold}{1,2}\\ 2 centers\\[4pt]
+\pathpic{3}{1/2/pupmaroon,2/3/pupmaroon}{2}\\ 1 center
+\column{.48\textwidth}\centering
+\pathpic{3}{1/2/pupmaroon,2/3/pupgold}{1,3}\\ 2 centers\\[4pt]
+\pathpic{3}{1/2/pupmaroon,2/3/pupgold}{2,3}\\ 2 centers
+\end{columns}
+\[
+\boxed{\Pcsd{P_3}=x+3x^2}
+\]
+\end{frame}
+
+\begin{frame}{Established Counting Results}
+\begin{block}{Lemma 3.1 (edge assignment)}
+In a CSD, every edge $uv$ lies in the star centered at $u$ or at $v$, not both. Conversely, every way of giving each
+edge to one of its endpoints gives exactly one CSD, and different ways give different CSDs.
+\end{block}
+\vspace{2pt}
+\begin{block}{Theorem 3.1 (Caay \& Maza, 2025)}
+A graph $G$ has exactly $2^{|E(G)|}$ CSDs. In particular, $P_n$ has $2^{n-1}$ CSDs, and the coefficients of
+$\Pcsd{P_n}$ add up to $2^{n-1}$.
+\end{block}
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}
+  \foreach \i in {1,...,5} \node[v] (u\i) at ({1.6*(\i-1)},0) {};
+  \foreach \i in {1,...,5} \node[below=2pt] at (u\i) {\scriptsize $v_{\i}$};
+  \foreach \i/\j in {1/2,2/3,3/4,4/5} \draw[thick] (u\i) -- node[above=1pt]{\scriptsize $e_{\i}$} (u\j);
+  \node[right=8pt, text width=5.6cm, font=\small] at (u5) {Each $e_k$ goes to $v_k$ or $v_{k+1}$:\\
+  $2\cdot2\cdot2\cdot2=2^4=16$ CSDs of $P_5$.};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Research Methodology}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={rectangle, rounded corners=4pt, draw=pupmaroon, line width=1pt, fill=softmaroon,
+              text width=2.05cm, minimum height=1.55cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=7pt]}, line width=1.2pt, pupgold!80!black}]
+  \node[box] (a) {\textbf{Hand computation}\\$P_2$ to $P_5$};
+  \node[box, right=0.4cm of a] (b) {\textbf{Algorithm 3.1}\\count by structure};
+  \node[box, right=0.4cm of b] (c) {\textbf{Python program}\\$P_2$ to $P_{20}$};
+  \node[box, right=0.4cm of c] (d) {\textbf{Compare}\\with the formula};
+  \node[box, right=0.4cm of d, fill=softgold, draw=pupgold!80!black] (e) {\textbf{Conjectures}\\3.1 and 3.2};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\vspace{10pt}
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{Hand computation}: shows the method and checks the program.
+\item \textbf{Program}: enumerates every CSD of $P_n$ and counts its centers; it accepts any $n\ge2$, but results are
+reported only for $2\le n\le20$.
+\item \textbf{The formula is only compared}, never used to produce the polynomials.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Algorithm 3.1: CSD Polynomial and Root Multiplicity}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\scriptsize
+\begin{algorithmic}[1]
+\Require an integer $n \ge 2$ (in this study, $2 \le n \le 20$)
+\State $a_i \gets 0$ for $i = 0, 1, \dots, n$
+\ForAll{choices $(r_1, \dots, r_{n-1})$ with $r_k \in \{v_k, v_{k+1}\}$}
+  \State $C \gets \{r_1, r_2, \dots, r_{n-1}\}$ \Comment{the centers}
+  \State $a_{|C|} \gets a_{|C|} + 1$
+\EndFor
+\State $b_i \gets 0$ for $i = 0, 1, \dots, n$
+\For{$j = 0$ \textbf{to} $\lfloor (n-1)/2 \rfloor$}
+  \State $b_{n-j-1} \gets \binom{n}{2j+1}$ \Comment{formula}
+\EndFor
+\State \textit{agree} $\gets$ ($a_i = b_i$ for every $i$)
+\State $m \gets$ least $i \ge 1$ with $a_i \neq 0$ \Comment{Lemma 3.2}
+\State \Return $\sum a_i x^i$, \textit{agree}, $m$
+\end{algorithmic}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{block}{Why the count is exact}
+\small
+By Lemma 3.1, line 2 visits \textbf{every CSD exactly once}, and $C$ is exactly its set of centers. So $a_i$ is
+exactly $a_i(P_n)$.
+\end{block}
+\vspace{2pt}
+\begin{exampleblock}{Checks}
+\small
+\begin{itemize}
+\item Matches the hand results for $P_2$ to $P_5$.
+\item Every total equals $2^{n-1}$.
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Algorithm 3.1 for $P_5$}
+\begin{center}
+\begin{tikzpicture}
+  \node[v] (w1) at (0,0) {}; \node[c] (w2) at (1.6,0) {}; \node[v] (w3) at (3.2,0) {};
+  \node[c] (w4) at (4.8,0) {}; \node[v] (w5) at (6.4,0) {};
+  \foreach \i in {1,...,5} \node[below=2pt] at (w\i) {\scriptsize $v_{\i}$};
+  \draw[sA] (w1)--(w2)--(w3); \draw[sB] (w3)--(w4)--(w5);
+  \node[c] at (1.6,0) {}; \node[c] at (4.8,0) {};
+  \node[right=10pt, font=\small] at (w5) {No.\ 11 of Table 3.2: $(v_2,v_2,v_4,v_4)$};
+\end{tikzpicture}
+\end{center}
+\vspace{2pt}
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item \textbf{Lines 2--4, one CSD:} $e_1,e_2\to v_2$ and $e_3,e_4\to v_4$. Then $C=\{v_2,v_4\}$, $|C|=2$, so $a_2$ increases by 1.
+\item \textbf{Lines 2--5, all 16 CSDs:} $a_2=1$, $a_3=10$, $a_4=5$, $a_1=a_5=0$, so
+$\Pcsd{P_5}=x^2+10x^3+5x^4$.
+\item \textbf{Lines 6--9, formula:} $b_4=\binom51=5$, $b_3=\binom53=10$, $b_2=\binom55=1$.
+\item \textbf{Line 10:} $a_i=b_i$ for every $i$, so the counts agree with the formula.
+\item \textbf{Line 11:} the lowest power is $x^2$, so $m=2$.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Preliminary Results: CSD Polynomials}
+
+\centering\small
+\begin{tabular}{lrl}
+\toprule Path & CSDs & $\Pcsd{P_n}$\\ \midrule
+$P_2$ & 2 & $2x$\\
+$P_3$ & 4 & $x+3x^2$\\
+$P_4$ & 8 & $4x^2+4x^3$\\
+$P_5$ & 16 & $x^2+10x^3+5x^4$\\
+$P_6$ & 32 & $6x^3+20x^4+6x^5$\\
+$P_7$ & 64 & $x^3+21x^4+35x^5+7x^6$\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{exampleblock}{Computational verification}
+All 19 paths satisfy the coefficient-sum check. In total, $1{,}048{,}574$ decompositions were enumerated.
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}{Observed Coefficient Pattern}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\scriptsize,minimum width=.65cm,minimum height=.4cm}]
+\node at (0,0) {1};
+\node at (-0.475,-0.47) {1};
+\node at (0.475,-0.47) {1};
+\node at (-0.95,-0.94) {1};
+\node[fill=pupmaroon!18,rounded corners] at (0,-0.94) {2};
+\node at (0.95,-0.94) {1};
+\node at (-1.4249999999999998,-1.41) {1};
+\node[fill=pupmaroon!18,rounded corners] at (-0.475,-1.41) {3};
+\node at (0.475,-1.41) {3};
+\node[fill=pupmaroon!18,rounded corners] at (1.4249999999999998,-1.41) {1};
+\node at (-1.9,-1.88) {1};
+\node[fill=pupmaroon!18,rounded corners] at (-0.95,-1.88) {4};
+\node at (0,-1.88) {6};
+\node[fill=pupmaroon!18,rounded corners] at (0.95,-1.88) {4};
+\node at (1.9,-1.88) {1};
+\node at (-2.375,-2.3499999999999996) {1};
+\node[fill=pupmaroon!18,rounded corners] at (-1.4249999999999998,-2.3499999999999996) {5};
+\node at (-0.475,-2.3499999999999996) {10};
+\node[fill=pupmaroon!18,rounded corners] at (0.475,-2.3499999999999996) {10};
+\node at (1.4249999999999998,-2.3499999999999996) {5};
+\node[fill=pupmaroon!18,rounded corners] at (2.375,-2.3499999999999996) {1};
+\node at (-2.8499999999999996,-2.82) {1};
+\node[fill=pupmaroon!18,rounded corners] at (-1.9,-2.82) {6};
+\node at (-0.95,-2.82) {15};
+\node[fill=pupmaroon!18,rounded corners] at (0,-2.82) {20};
+\node at (0.95,-2.82) {15};
+\node[fill=pupmaroon!18,rounded corners] at (1.9,-2.82) {6};
+\node at (2.8499999999999996,-2.82) {1};
+\end{tikzpicture}
+\end{center}
+\small Odd-indexed entries of Pascal's triangle match the coefficients in descending order.
+\[
+\Pcsd{P_6}=\binom61x^5+\binom63x^4+\binom65x^3.
+\]
+\end{frame}
+
+\begin{frame}{Conjecture 3.1}
+\begin{block}{Path formula}
+For every integer $n\ge2$,
+\[
+\Pcsd{P_n}=\sum_{j=0}^{\lfloor(n-1)/2\rfloor}
+\binom{n}{2j+1}x^{n-j-1}.
+\]
+\end{block}
+Computationally verified for $2\le n\le20$.
+\end{frame}
+
+\begin{frame}{Multiplicity of Zero}
+\[
+\Pcsd{P_5}=x^2(1+10x+5x^2),\qquad m=2.
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.8cm,height=3.9cm,xlabel={Path order $n$},ylabel={Multiplicity},xmin=1.5,xmax=20.5,ymin=0,ymax=10.6,xtick={2,4,6,8,10,12,14,16,18,20},ytick={0,2,4,6,8,10},grid=major,grid style={gray!20},tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[pupmaroon,thick,mark=*,mark size=1.8pt] coordinates {(2,1) (3,1) (4,2) (5,2) (6,3) (7,3) (8,4) (9,4) (10,5) (11,5) (12,6) (13,6) (14,7) (15,7) (16,8) (17,8) (18,9) (19,9) (20,10)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\small By Lemma 3.2, the multiplicity is the lowest nonzero exponent: the least number of centers in a CSD.
+\end{frame}
+
+\begin{frame}{Conjecture 3.2}
+\begin{block}{Multiplicity of the root zero}
+For every integer $n\ge2$, zero is a root of $\Pcsd{P_n}$ of multiplicity
+\[
+\boxed{\left\lfloor\frac n2\right\rfloor}.
+\]
+\end{block}
+Computationally verified for $2\le n\le20$.
+\end{frame}
+
+\begin{frame}{Summary and Next Steps}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{block}{Summary}
+\small
+\begin{itemize}
+\item \textbf{Question 1:} the CSD polynomials of $P_2$ to $P_{20}$ (Table 3.4); they follow
+$\sum_j\binom{n}{2j+1}x^{n-j-1}$ (Conjecture 3.1, computationally verified).
+\item \textbf{Question 2:} the multiplicity of $x=0$ is $\lfloor n/2\rfloor$ for $2\le n\le20$ (Conjecture 3.2).
+\item The independently enumerated coefficients agree with the conjectured formula for all 19 paths.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{exampleblock}{Next steps (Chapters 4 and 5)}
+\small
+\begin{itemize}
+\item Discuss the results for each question and the observed patterns.
+\item Relate them to the literature (star number, Read, Hwang et al.).
+\item Consider general proofs of the conjectures in subsequent work.
+\item Recommend studying the other roots and other graph classes (cycles, trees, complete graphs).
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Selected References}
+\footnotesize
+Caay, M., \& Maza, R. (2025). Central star decomposition of complete graphs. \textit{TWMS Journal of Applied and Engineering Mathematics, 15}(6), 1487--1495.
+
+Chartrand, G., \& Zhang, P. (2012). \textit{A first course in graph theory}. Dover Publications.
+
+Graham, R. L., Knuth, D. E., \& Patashnik, O. (1994). \textit{Concrete mathematics: A foundation for computer science} (2nd ed.). Addison-Wesley.
+
+Hwang, B.-H., Jung, W.-S., Lee, K.-J., Oh, J., \& Yu, S.-H. (2020). Acyclic orientation polynomials and the sink theorem for chromatic symmetric functions. \textit{Séminaire Lotharingien de Combinatoire, 84B}, Article 54.
+
+Lin, C., \& Shyu, T.-W. (2006). Star number and star arboricity of a complete multigraph. \textit{Czechoslovak Mathematical Journal, 56}(3), 961--967.
+
+Python Software Foundation. (n.d.). \textit{Python} (Version 3) [Computer software]. https://www.python.org
+
+\medskip Full bibliography is provided in the research proposal.
+\end{frame}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\begin{center}
+\vspace{1cm}
+{\Huge\bfseries\color{pupmaroon} Thank you!}\\[8pt]
+{\color{pupgold}\rule{0.35\textwidth}{1.5pt}}\\[10pt]
+{\Large Questions and comments are welcome.}\\[24pt]
+{\small Cornelio $\cdot$ Juane $\cdot$ Maribbay $\cdot$ Verana}
+\end{center}
+\end{frame}
+}
+\appendix
+\begin{frame}[fragile]{Backup A1: the Python program (main functions, Appendix A)}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+from itertools import product
+from math import comb
+
+def csd_coefficients(n):
+    a = [0] * (n + 1)                              # Line 1
+    endpoints = [(k, k + 1) for k in range(1, n)]  # e_k = v_k v_(k+1)
+    for receivers in product(*endpoints):          # Line 2: one endpoint per edge
+        centers = set(receivers)                   # Line 3: vertices that receive an edge
+        a[len(centers)] += 1                       # Line 4
+    return a
+
+def formula_coefficients(n):
+    b = [0] * (n + 1)
+    for j in range((n - 1) // 2 + 1):              # Lines 6-9
+        b[n - j - 1] = comb(n, 2 * j + 1)
+    return b
+
+def multiplicity_of_zero(a):
+    return next(i for i in range(1, len(a)) if a[i] != 0)   # Line 11
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Backup: Hand Computation -- all 8 CSDs of $P_4$ (Table 3.1)}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\centering\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}c ccc l c@{}}
+\toprule
+\textbf{No.} & $e_1$ & $e_2$ & $e_3$ & \textbf{Resulting stars} & \textbf{Centers}\\
+\midrule
+1 & $v_1$ & $v_2$ & $v_3$ & $S_1(v_1),S_1(v_2),S_1(v_3)$ & 3\\
+2 & $v_1$ & $v_2$ & $v_4$ & $S_1(v_1),S_1(v_2),S_1(v_4)$ & 3\\
+3 & $v_1$ & $v_3$ & $v_3$ & $S_1(v_1),S_2(v_3)$ & 2\\
+4 & $v_1$ & $v_3$ & $v_4$ & $S_1(v_1),S_1(v_3),S_1(v_4)$ & 3\\
+5 & $v_2$ & $v_2$ & $v_3$ & $S_2(v_2),S_1(v_3)$ & 2\\
+6 & $v_2$ & $v_2$ & $v_4$ & $S_2(v_2),S_1(v_4)$ & 2\\
+7 & $v_2$ & $v_3$ & $v_3$ & $S_1(v_2),S_2(v_3)$ & 2\\
+8 & $v_2$ & $v_3$ & $v_4$ & $S_1(v_2),S_1(v_3),S_1(v_4)$ & 3\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{exampleblock}{Result}
+Four CSDs with 2 centers, four with 3:
+\[
+\Pcsd{P_4}=4x^2+4x^3
+\]
+Check: $4+4=8=2^3$.
+\end{exampleblock}
+\vspace{2pt}
+{\small\textbf{By hand (Table 3.3):}\\[2pt]
+$P_2$: $2x$\\
+$P_3$: $x+3x^2$\\
+$P_4$: $4x^2+4x^3$\\
+$P_5$: $x^2+10x^3+5x^4$}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup A2: all 16 CSDs of $P_5$ (Table 3.2)}
+\centering\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}c cccc l c@{}}
+\toprule
+\textbf{No.} & $e_1$ & $e_2$ & $e_3$ & $e_4$ & \textbf{Resulting stars} & \textbf{Centers}\\
+\midrule
+1 & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $S_1(v_1),S_1(v_2),S_1(v_3),S_1(v_4)$ & 4\\
+2 & $v_1$ & $v_2$ & $v_3$ & $v_5$ & $S_1(v_1),S_1(v_2),S_1(v_3),S_1(v_5)$ & 4\\
+3 & $v_1$ & $v_2$ & $v_4$ & $v_4$ & $S_1(v_1),S_1(v_2),S_2(v_4)$ & 3\\
+4 & $v_1$ & $v_2$ & $v_4$ & $v_5$ & $S_1(v_1),S_1(v_2),S_1(v_4),S_1(v_5)$ & 4\\
+5 & $v_1$ & $v_3$ & $v_3$ & $v_4$ & $S_1(v_1),S_2(v_3),S_1(v_4)$ & 3\\
+6 & $v_1$ & $v_3$ & $v_3$ & $v_5$ & $S_1(v_1),S_2(v_3),S_1(v_5)$ & 3\\
+7 & $v_1$ & $v_3$ & $v_4$ & $v_4$ & $S_1(v_1),S_1(v_3),S_2(v_4)$ & 3\\
+8 & $v_1$ & $v_3$ & $v_4$ & $v_5$ & $S_1(v_1),S_1(v_3),S_1(v_4),S_1(v_5)$ & 4\\
+9 & $v_2$ & $v_2$ & $v_3$ & $v_4$ & $S_2(v_2),S_1(v_3),S_1(v_4)$ & 3\\
+10 & $v_2$ & $v_2$ & $v_3$ & $v_5$ & $S_2(v_2),S_1(v_3),S_1(v_5)$ & 3\\
+\rowcolor{softgold}11 & $v_2$ & $v_2$ & $v_4$ & $v_4$ & $S_2(v_2),S_2(v_4)$ & 2\\
+12 & $v_2$ & $v_2$ & $v_4$ & $v_5$ & $S_2(v_2),S_1(v_4),S_1(v_5)$ & 3\\
+13 & $v_2$ & $v_3$ & $v_3$ & $v_4$ & $S_1(v_2),S_2(v_3),S_1(v_4)$ & 3\\
+14 & $v_2$ & $v_3$ & $v_3$ & $v_5$ & $S_1(v_2),S_2(v_3),S_1(v_5)$ & 3\\
+15 & $v_2$ & $v_3$ & $v_4$ & $v_4$ & $S_1(v_2),S_1(v_3),S_2(v_4)$ & 3\\
+16 & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $S_1(v_2),S_1(v_3),S_1(v_4),S_1(v_5)$ & 4\\
+\bottomrule
+\end{tabular}
+\\[3pt]
+{\small 1 CSD with 2 centers, 10 with 3, 5 with 4: $\Pcsd{P_5}=x^2+10x^3+5x^4$.}
+\end{frame}
+
+\begin{frame}{Backup: Polynomial Results (2--5)}
+\scriptsize
+\begin{tabular}{@{}lrp{.73\textwidth}@{}}
+\toprule Path & CSDs & Polynomial\\ \midrule
+$P_{2}$ & 2 & $2x$\\
+\addlinespace[5pt]
+$P_{3}$ & 4 & $x+\allowbreak{} 3x^{2}$\\
+\addlinespace[5pt]
+$P_{4}$ & 8 & $4x^{2}+\allowbreak{} 4x^{3}$\\
+\addlinespace[5pt]
+$P_{5}$ & 16 & $x^{2}+\allowbreak{} 10x^{3}+\allowbreak{} 5x^{4}$\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: Polynomial Results (6--9)}
+\scriptsize
+\begin{tabular}{@{}lrp{.73\textwidth}@{}}
+\toprule Path & CSDs & Polynomial\\ \midrule
+$P_{6}$ & 32 & $6x^{3}+\allowbreak{} 20x^{4}+\allowbreak{} 6x^{5}$\\
+\addlinespace[5pt]
+$P_{7}$ & 64 & $x^{3}+\allowbreak{} 21x^{4}+\allowbreak{} 35x^{5}+\allowbreak{} 7x^{6}$\\
+\addlinespace[5pt]
+$P_{8}$ & 128 & $8x^{4}+\allowbreak{} 56x^{5}+\allowbreak{} 56x^{6}+\allowbreak{} 8x^{7}$\\
+\addlinespace[5pt]
+$P_{9}$ & 256 & $x^{4}+\allowbreak{} 36x^{5}+\allowbreak{} 126x^{6}+\allowbreak{} 84x^{7}+\allowbreak{} 9x^{8}$\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: Polynomial Results (10--13)}
+\scriptsize
+\begin{tabular}{@{}lrp{.73\textwidth}@{}}
+\toprule Path & CSDs & Polynomial\\ \midrule
+$P_{10}$ & 512 & $10x^{5}+\allowbreak{} 120x^{6}+\allowbreak{} 252x^{7}+\allowbreak{} 120x^{8}+\allowbreak{} 10x^{9}$\\
+\addlinespace[5pt]
+$P_{11}$ & 1024 & $x^{5}+\allowbreak{} 55x^{6}+\allowbreak{} 330x^{7}+\allowbreak{} 462x^{8}+\allowbreak{} 165x^{9}+\allowbreak{} 11x^{10}$\\
+\addlinespace[5pt]
+$P_{12}$ & 2048 & $12x^{6}+\allowbreak{} 220x^{7}+\allowbreak{} 792x^{8}+\allowbreak{} 792x^{9}+\allowbreak{} 220x^{10}+\allowbreak{} 12x^{11}$\\
+\addlinespace[5pt]
+$P_{13}$ & 4096 & $x^{6}+\allowbreak{} 78x^{7}+\allowbreak{} 715x^{8}+\allowbreak{} 1716x^{9}+\allowbreak{} 1287x^{10}+\allowbreak{} 286x^{11}+\allowbreak{} 13x^{12}$\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: Polynomial Results (14--17)}
+\scriptsize
+\begin{tabular}{@{}lrp{.73\textwidth}@{}}
+\toprule Path & CSDs & Polynomial\\ \midrule
+$P_{14}$ & 8192 & $14x^{7}+\allowbreak{} 364x^{8}+\allowbreak{} 2002x^{9}+\allowbreak{} 3432x^{10}+\allowbreak{} 2002x^{11}+\allowbreak{} 364x^{12}+\allowbreak{} 14x^{13}$\\
+\addlinespace[5pt]
+$P_{15}$ & 16384 & $x^{7}+\allowbreak{} 105x^{8}+\allowbreak{} 1365x^{9}+\allowbreak{} 5005x^{10}+\allowbreak{} 6435x^{11}+\allowbreak{} 3003x^{12}+\allowbreak{} 455x^{13}+\allowbreak{} 15x^{14}$\\
+\addlinespace[5pt]
+$P_{16}$ & 32768 & $16x^{8}+\allowbreak{} 560x^{9}+\allowbreak{} 4368x^{10}+\allowbreak{} 11440x^{11}+\allowbreak{} 11440x^{12}+\allowbreak{} 4368x^{13}+\allowbreak{} 560x^{14}+\allowbreak{} 16x^{15}$\\
+\addlinespace[5pt]
+$P_{17}$ & 65536 & $x^{8}+\allowbreak{} 136x^{9}+\allowbreak{} 2380x^{10}+\allowbreak{} 12376x^{11}+\allowbreak{} 24310x^{12}+\allowbreak{} 19448x^{13}+\allowbreak{} 6188x^{14}+\allowbreak{} 680x^{15}+\allowbreak{} 17x^{16}$\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: Polynomial Results (18--20)}
+\scriptsize
+\begin{tabular}{@{}lrp{.73\textwidth}@{}}
+\toprule Path & CSDs & Polynomial\\ \midrule
+$P_{18}$ & 131072 & $18x^{9}+\allowbreak{} 816x^{10}+\allowbreak{} 8568x^{11}+\allowbreak{} 31824x^{12}+\allowbreak{} 48620x^{13}+\allowbreak{} 31824x^{14}+\allowbreak{} 8568x^{15}+\allowbreak{} 816x^{16}+\allowbreak{} 18x^{17}$\\
+\addlinespace[5pt]
+$P_{19}$ & 262144 & $x^{9}+\allowbreak{} 171x^{10}+\allowbreak{} 3876x^{11}+\allowbreak{} 27132x^{12}+\allowbreak{} 75582x^{13}+\allowbreak{} 92378x^{14}+\allowbreak{} 50388x^{15}+\allowbreak{} 11628x^{16}+\allowbreak{} 969x^{17}+\allowbreak{} 19x^{18}$\\
+\addlinespace[5pt]
+$P_{20}$ & 524288 & $20x^{10}+\allowbreak{} 1140x^{11}+\allowbreak{} 15504x^{12}+\allowbreak{} 77520x^{13}+\allowbreak{} 167960x^{14}+\allowbreak{} 167960x^{15}+\allowbreak{} 77520x^{16}+\allowbreak{} 15504x^{17}+\allowbreak{} 1140x^{18}+\allowbreak{} 20x^{19}$\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: Multiplicity of Zero}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l *{19}{c}@{}}
+\toprule
+$n$ & 2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\
+\midrule
+$m$ & 1&1&2&2&3&3&4&4&5&5&6&6&7&7&8&8&9&9&10\\
+\rowcolor{softgold}$\lfloor n/2\rfloor$ & 1&1&2&2&3&3&4&4&5&5&6&6&7&7&8&8&9&9&10\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+{\scriptsize\raggedright Lowest terms: $2x,\ x,\ 4x^2,\ x^2,\ 6x^3,\ x^3,\ \dots,\ 18x^9,\ x^9,\ 20x^{10}$ \quad (Table 3.6). By Lemma 3.2, $m$ = lowest power.}
+
+
+\end{frame}
+\end{document}
