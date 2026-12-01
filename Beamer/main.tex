@@ -23,7 +23,10 @@
 \foreach \i in {#3} {\fill[maroon] (v\i) circle (2.5pt);}
 \end{tikzpicture}}
 \begin{document}
-\begin{frame}[plain]\titlepage\end{frame}
+\begin{frame}[plain]
+\titlegraphic{\IfFileExists{pup-logo.png}{\includegraphics[height=1.25cm]{pup-logo.png}}{}}
+\titlepage
+\end{frame}
 \begin{frame}{Background of the Study}
 \begin{itemize}
 \item Graph decomposition partitions edges into smaller subgraphs.
