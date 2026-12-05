@@ -1,21 +1,29 @@
+\section{\fontsize{12}{14}\selectfont Background of the Study}
+Graph decomposition is one of the areas of graph theory that looks at the process of breaking the edges of a graph down into smaller subgraphs under certain conditions. One such type of decomposition is star decomposition, which involves partitioning the edges of a graph into stars. A star is simply a central vertex with one or more other vertices attached to it. 
 
-\section{Background of the Study}
+Several researchers have studied this type of decomposition. Cain~\cite{cain1974} and Yamamoto et al.~\cite{yamamoto1975}
+examined the decomposition of complete graphs and complete bipartite graphs into stars, while Tarsi~\cite{tarsi1979,tarsi1981}
+extended the study to complete multigraphs and general graphs. Their works provided results that contributed to the
+development of star decomposition in graph theory.
 
-
-Graph decomposition is one of the areas of graph theory that looks at the process of breaking the edges of a graph down into smaller subgraphs under certain conditions. One such type of decomposition is star decomposition, which involves partitioning the edges of a graph into stars. A star is simply a central vertex with one or more other vertices attached to it.
-
-Several researchers have studied this type of decomposition. Cain (1974) and Yamamoto et al. (1975) examined the decomposition of complete graphs and complete bipartite graphs into stars, while Tarsi (1979, 1981) extended the study to complete multigraphs and general graphs. Their works provided results that contributed to the development of star decomposition in graph theory.
-
-More recently, Caay and Maza (2025) introduced central star decompositions (CSDs), in which no two stars in the decomposition have the same center. The author applied Hall's Marriage Theorem (Hall, 1935) to establish the conditions under which a CSD with prescribed star sizes exists. The author also established a relationship between CSDs and graph orientations and showed that the set of centers forms a dominating set of the graph. This has opened up the possibility of investigating further properties of CSDs, particularly in graph classes which have not yet been studied.
-
-One aspect worth investigating is the number of central star decompositions a graph can have based on the number of distinct centers. Since each edge can be assigned to the star of either one of its endpoints, a graph G has $2^{|E(G)|}$ possible central star decompositions (Caay \& Maza, 2025). The researchers were motivated to use a polynomial to represent these decompositions according to their number of centers. The central star decomposition polynomial is defined as
-
+More recently, Caay and Maza~\cite{caay2025} introduced central star decompositions (CSDs), in which no two stars in the decomposition have the same center. They applied Hall's Marriage Theorem (Hall~\cite{hall1935}) to establish the conditions under which a CSD with prescribed star sizes exists. They also established a relationship between CSDs and graph orientations and showed that the set of centers forms a dominating set of the graph. This has opened up the possibility of investigating further properties of CSDs, particularly in graph classes which have not yet been studied.
+\newpage
+One aspect worth investigating is the number of central star decompositions a graph can have based on the number of
+distinct centers. Since each edge can be assigned to the star of either one of its endpoints, a graph \(G\) has
+\(2^{|E(G)|}\) possible central star decompositions (Caay and Maza~\cite{caay2025}). The researchers were motivated to use a polynomial to
+represent these decompositions according to their number of centers. The central star decomposition polynomial is
+defined as
 \begin{equation}
-P_{\mathrm{CSD}}(G;x)=\sum_{i=1}^{|V(G)|}a_i(G)x^i,
+P_{\mathrm{CSD}}(G;x)
+=\sum_{i=1}^{|V(G)|} a_i(G)x^i,
+\label{eq:csd-polynomial}
 \end{equation}
-where $a_i(G)$ denotes the number of central star decompositions of G having exactly i distinct centers.
+where \(a_i(G)\) denotes the number of central star decompositions of \(G\) having exactly \(i\) distinct centers.
 
-This study considers path graphs, denoted by $P_{n}$, each consisting of n vertices $v_1,v_2,\ldots,v_n$ arranged in a sequence, with consecutive vertices joined by an edge. Because of its simple structure, a path graph is a natural starting point for examining this polynomial. For instance, the path $P_{4}$ has $2^3=8$ central star decompositions: four have three centers and four have two centers (Figure 1.1). Thus, $\Pcsd{P_{4}}$ = $4x^2+4x^3$.
+This study considers path graphs, denoted by $P_n$, each consisting of $n$ vertices $v_1, v_2, \dots, v_n$ arranged in
+a sequence, with consecutive vertices joined by an edge. Because of its simple structure, a path graph is a natural
+starting point for examining this polynomial. For instance, the path $P_4$ has $2^3 = 8$ central star decompositions:
+four have three centers and four have two centers (Figure~\ref{fig:p4}). Thus, $\Pcsd{P_4} = 4x^2 + 4x^3$.
 
 \begin{figure}[h]
 \centering
@@ -27,50 +35,81 @@ This study considers path graphs, denoted by $P_{n}$, each consisting of n verti
   \foreach \i in {1,...,4} \node[v] (a\i) at (\i*1.3-1.3,0) {};
   \foreach \i in {1,...,4} \node[below=2pt] at (a\i) {\small $v_{\i}$};
   \draw (a1)--(a2)--(a3)--(a4);
-  \node at (1.95,-1.05) {\small (a) the path $P_4$};
+  \node at (1.95,-1.05) {\small (a) The path $P_4$};
   \begin{scope}[xshift=6.1cm]
     \node[v] (b1) at (0,0) {}; \node[c] (b2) at (1.3,0) {};
     \node[c] (b3) at (2.6,0) {}; \node[v] (b4) at (3.9,0) {};
     \foreach \i in {1,...,4} \node[below=2pt] at (b\i) {\small $v_{\i}$};
     \draw[s1] (b1)--(b2)--(b3); \draw[s2] (b3)--(b4);
     \node[c] at (1.3,0) {}; \node[c] at (2.6,0) {};
-    \node at (1.95,-1.05) {\small (b) a CSD with centers $\{v_2, v_3\}$};
+    \node at (1.95,-1.05) {\small (b) A CSD with centers $\{v_2, v_3\}$};
   \end{scope}
 \end{tikzpicture}
-\caption{The path $P_4$ and one of its central star decompositions: the star centered at $v_2$
-(edges $v_1v_2$ and $v_2v_3$) and the star centered at $v_3$ (edge $v_3v_4$).}
+
+\caption{(a) The path $P_4$. (b) One of its central star decompositions: the star centered at $v_2$ (edges $v_1v_2$
+and $v_2v_3$) and the star centered at $v_3$ (edge $v_3v_4$).}
 \label{fig:p4}
 \end{figure}
 
-Initial computations for small path graphs suggest that the coefficients of $\Pcsd{P_{n}}$ follow a pattern involving binomial coefficients. They also show that every such polynomial has a lowest power of x, so that $x=0$ is a root whose multiplicity depends on n; for instance, $\Pcsd{P_{4}}$ = $4x^2(1+x)$ has $x=0$ as a root of multiplicity 2. Through the correspondence between central star decompositions and orientations, these counts are also related to the study of orientations of graphs according to their number of sinks (Hwang et al., 2020). Since a pattern observed in finitely many cases is not thereby established for every path graph, this study computes the polynomials for a fixed range of path graphs and states the patterns it observes as conjectures verified within that range.
+Initial computations for small path graphs suggest that the coefficients of $\Pcsd{P_n}$ follow a pattern involving
+binomial coefficients. They also show that every such polynomial has a lowest power of $x$, so that $x = 0$ is a root
+whose multiplicity depends on $n$; for instance, $\Pcsd{P_4} = 4x^2(1 + x)$ has $x = 0$ as a root of multiplicity
+$2$. Through the correspondence between central star decompositions and orientations, these counts are also related
+to the study of orientations of graphs according to their number of sinks (Hwang et al.~\cite{hwang2020}). Since a pattern
+observed in finitely many cases is not thereby established for every path graph, this study computes the polynomials
+for a fixed range of path graphs and states the patterns it observes as conjectures verified within that range.
 
-This study therefore aims to determine the central star decomposition polynomials of the path graphs $P_{2}$ to $P_{20}$, using a computer program based on the structure of these graphs, and to determine the multiplicity of $x=0$ as a root of each of these polynomials. Through this investigation, the study seeks to provide a systematic way of counting the central star decompositions of a path graph according to their number of distinct centers.
+This study therefore aims to determine the central star decomposition polynomials of the path graphs $P_2$ to
+$P_{20}$, using a computer program based on the structure of these graphs, and to determine the multiplicity of
+$x = 0$ as a root of each of these polynomials. Through this investigation, the study seeks to provide a systematic way
+of counting the central star decompositions of a path graph according to their number of distinct centers.
 
+% -------------------------------------------------------------
+\section{\fontsize{12}{14}\selectfont Statement of the Problem}
 
-\section{Statement of the Problem}
-
-
-This study aims to investigate the polynomial representation of central star decompositions of path graphs based on the number of distinct centers. Specifically, it seeks to answer the following questions:
+This study aims to investigate the polynomial representation of central star decompositions of path graphs based on
+the number of distinct centers. Specifically, it seeks to answer the following questions:
 
 \begin{enumerate}[label=(\arabic*)]
-\item What are the CSD polynomials $\Pcsd{P_{n}}$ of the path graphs $P_{n}$ for $2\le n\le20$?
-\item What is the multiplicity of $x=0$ as a root of $\Pcsd{P_{n}}$ for $2\le n\le20$?
+  \item What are the CSD polynomials $\Pcsd{P_n}$ of the path graphs $P_n$ for $2 \le n \le 20$?
+  \item What is the multiplicity of $x = 0$ as a root of $\Pcsd{P_n}$ for $2 \le n \le 20$?
 \end{enumerate}
 
+% -------------------------------------------------------------
+\section{\fontsize{12}{14}\selectfont Significance of the Study}
 
-\section{Significance of the Study}
+This study focuses on the central star decompositions of path graphs and how they can be counted based on the number
+of distinct centers. Through the use of a polynomial representation, the study provides a way to organize and
+understand the different central star decompositions of a path graph. It also extends the work of Caay and Maza~\cite{caay2025}
+by examining the counting aspect of central star decompositions.
 
+The results of this study may help explain the relationship between the number of vertices in a path graph and the
+corresponding coefficients of its CSD polynomial. The multiplicity of $x = 0$ as a root records the least number of
+centers that a central star decomposition of the path can have, and the patterns involving binomial coefficients may
+give further insight into the mathematical structure of these polynomials. The conjectures formulated from the
+results may serve as starting points for future work that seeks to prove them for every path graph.
 
-This study focuses on the central star decompositions of path graphs and how they can be counted based on the number of distinct centers. Through the use of a polynomial representation, the study provides a way to organize and understand the different central star decompositions of a path graph. It also extends the work of Caay and Maza (2025) by examining the counting aspect of central star decompositions.
+This study may also be useful to students and future researchers who are interested in graph theory, particularly
+graph decomposition and combinatorics. The algorithm and program presented in this research may serve as a reference
+for further studies involving central star decompositions in other types of graphs. It may also provide additional
+material for the faculty and students of the Department of Mathematics and Statistics who wish to explore related
+topics in graph theory.
 
-The results of this study may help explain the relationship between the number of vertices in a path graph and the corresponding coefficients of its CSD polynomial. The multiplicity of $x=0$ as a root records the least number of centers that a central star decomposition of the path can have, and the patterns involving binomial coefficients may give further insight into the mathematical structure of these polynomials. The conjectures formulated from the results may serve as starting points for future work that seeks to prove them for every path graph.
+% -------------------------------------------------------------
+\section{\fontsize{12}{14}\selectfont Scope and Limitations}
 
-This study may also be useful to students and future researchers who are interested in graph theory, particularly graph decomposition and combinatorics. The algorithm and program presented in this research may serve as a reference for further studies involving central star decompositions in other types of graphs. It may also provide additional material for the faculty and students of the Department of Mathematics and Statistics who wish to explore related topics in graph theory.
+This study is limited to finite, simple, undirected path graphs $P_n$ with $2 \le n \le 20$. Central star
+decompositions are taken as defined by Caay and Maza~\cite{caay2025}. A vertex is counted as a center of a central star
+decomposition only if its star contains at least one edge, and every central star decomposition is counted, so that
+two different decompositions with the same set of centers are counted separately.
 
+The central star decompositions of $P_2$ to $P_5$ are listed by hand, and those of $P_2$ to $P_{20}$ are listed and
+counted by a single Python program. Although the program accepts any $n \ge 2$, the results of this study are reported
+and claimed only for $2 \le n \le 20$. The patterns observed in this range are stated as conjectures; no claim is made
+that they hold for $n > 20$, and their proofs for every $n$ are left as recommendations for future research. Of the
+roots of $\Pcsd{P_n}$, only the root $x = 0$ is studied. Other graph classes, such as cycles, trees, and complete
+graphs, as well as other types of graph decompositions, are outside the scope of this study.
 
-\section{Scope and Limitations}
-
-
-This study is limited to finite, simple, undirected path graphs $P_{n}$ with $2\le n\le20$. Central star decompositions are taken as defined by Caay and Maza (2025). A vertex is counted as a center of a central star decomposition only if its star contains at least one edge, and every central star decomposition is counted, so that two different decompositions with the same set of centers are counted separately.
-
-The central star decompositions of $P_{2}$ to $P_{5}$ are listed by hand, and those of $P_{2}$ to $P_{20}$ are listed and counted by a single Python program. Although the program accepts any $n\ge2$, the results of this study are reported and claimed only for $2\le n\le20$. The patterns observed in this range are stated as conjectures; no claim is made that they hold for $n>20$, and their proofs for every n are left as recommendations for future research. Of the roots of $\Pcsd{P_{n}}$, only the root $x=0$ is studied. Other graph classes, such as cycles, trees, and complete graphs, as well as other types of graph decompositions, are outside the scope of this study.
+% =============================================================
+% CHAPTER 2
+% =============================================================
