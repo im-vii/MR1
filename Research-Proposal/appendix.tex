@@ -1,12 +1,29 @@
 \clearpage
 \appendix
 \renewcommand{\thesection}{\Alph{section}}
-\section*{Appendix A. Python Program}
-\addcontentsline{toc}{section}{Appendix A. Python Program}
+\section*{Appendix A. Algorithm and Python Program}
+\addcontentsline{toc}{section}{Appendix A. Algorithm and Python Program}
 
 The program below implements Algorithm~\ref{alg:csd}. It uses only the Python standard library and prints, for each
 $n$ from $2$ to $20$, the number of central star decompositions, whether the counted coefficients agree with the
 formula, the multiplicity of $x = 0$, the value of $\lfloor n/2 \rfloor$, and the polynomial.
+
+\begin{algorithm}[H]
+\setstretch{1.15}
+\caption{Independent computation of the CSD polynomial and multiplicity of zero}\label{alg:csd}
+\begin{algorithmic}[1]
+\Require Integer $n\ge2$
+\State $a_i\gets0$ for $i=0,\ldots,n$
+\ForAll{assignments $(r_1,\ldots,r_{n-1})$ with $r_k\in\{v_k,v_{k+1}\}$}
+\State $C\gets\{r_1,\ldots,r_{n-1}\}$
+\State $a_{|C|}\gets a_{|C|}+1$
+\EndFor
+\State $m\gets\min\{i\ge1:a_i\ne0\}$
+\State \Return $\sum_{i=1}^n a_ix^i$, $m$
+\end{algorithmic}
+\end{algorithm}
+
+The program separately evaluates the conjectured coefficients and compares them with the independent enumeration.
 
 \begin{singlespace}
 \begin{lstlisting}
@@ -15,7 +32,7 @@ CSD polynomials of the path graphs P_n (scope of the study: 2 <= n <= 20).
 
 P_n has vertices v_1, ..., v_n and edges e_k = v_k v_(k+1).  In a central
 star decomposition (CSD), every edge is given to one of its two endpoints
-(Lemma 3.1): e_k goes to its left endpoint v_k or to its right endpoint
+(edge-assignment correspondence): e_k goes to its left endpoint v_k or to its right endpoint
 v_(k+1).  The centers of the CSD are the vertices that receive at least one
 edge.
 
