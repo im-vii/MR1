@@ -8,8 +8,6 @@
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{3.\arabic{theorem}}
-\newtheorem{lemma}{Lemma}
-\renewcommand{\thelemma}{3.\arabic{lemma}}
 \newtheorem{conjecture}{Conjecture}
 \renewcommand{\theconjecture}{3.\arabic{conjecture}}
 \theoremstyle{definition}
@@ -247,15 +245,7 @@ By the definition,
 
 
 % -------------------------------------------------------------
-\begin{lemma}\label{lem:assign}
-In a central star decomposition of a graph $G$, every edge $uv$ lies in the star centered at $u$ or in the star
-centered at $v$, and not in both. Conversely, if every edge of $G$ is given to one of its two endpoints and the star at
-each vertex $v$ is formed from the edges given to $v$, the result is a central star decomposition of $G$, and different
-ways of giving the edges produce different central star decompositions.
-\end{lemma}
-
-
-
+Under the correspondence between central star decompositions and graph orientations established by Caay and Maza~\cite{caay2025}, each edge is assigned to exactly one of its endpoints. Grouping the edges assigned to each vertex gives one star at each active center. Every such assignment determines exactly one central star decomposition, and different assignments determine different decompositions.
 
 \begin{theorem}[Caay and Maza~\cite{caay2025}, p.~1492]\label{thm:count}
 ``[T]he number of central star decomposition of a graph is precisely $2^{|E(G)|}$.'' In particular, the path $P_n$ has
@@ -265,33 +255,6 @@ exactly $2^{n-1}$ central star decompositions, and the coefficients of $\Pcsd{P_
 
 
 
-\phantomsection\label{rem:root}
-A number $r$ is a \emph{root} of a nonzero polynomial $f(x)$ if $f(r) = 0$, and the \emph{multiplicity} of the root
-$r$ is the largest positive integer $m$ such that $(x - r)^m$ divides $f(x)$. The second question of the Statement of
-the Problem concerns only the root $r = 0$, whose multiplicity is described by Lemma~\ref{lem:mult}.
-
-
-
-\begin{lemma}\label{lem:mult}
-Let $f(x) = c_m x^m + c_{m+1} x^{m+1} + \cdots + c_d x^d$ be a polynomial with $m \ge 1$ and $c_m \ne 0$. Then $x = 0$
-is a root of $f(x)$ of multiplicity $m$. In particular, the multiplicity of $x = 0$ as a root of $\Pcsd{P_n}$ is the
-least $i$ with $a_i(P_n) \neq 0$, that is, the least number of centers of a central star decomposition of $P_n$.
-\end{lemma}
-
-
-
-
-\phantomsection\label{ex:root}
-Factoring out the lowest power of $x$ in $\Pcsd{P_5}$ gives
-\[
-  \Pcsd{P_5} = x^2 + 10x^3 + 5x^4 = x^2\,(1 + 10x + 5x^2).
-\]
-The lowest power is $x^2$, so by Lemma~\ref{lem:mult}, $x = 0$ is a root of $\Pcsd{P_5}$ of multiplicity $2$. Indeed,
-$x^2$ divides $\Pcsd{P_5}$, but $x^3$ does not, since the constant term of $1 + 10x + 5x^2$ is $1 \neq 0$.
-
-
-
-% =============================================================
 \section{\fontsize{12}{14}\selectfont Methodology}
 
 This study is a descriptive and exploratory study in pure mathematics. The central star decompositions of $P_2$ to
@@ -308,7 +271,7 @@ procedure.
   \item Draw the path $P_n$ and label its vertices $v_1, \dots, v_n$ and its edges $e_1, \dots, e_{n-1}$.
   \item List every way of giving each edge $e_k = v_kv_{k+1}$ to its left endpoint $v_k$ or to its right endpoint
         $v_{k+1}$. By Theorem~\ref{thm:count} there are $2^{n-1}$ ways.
-  \item For each way, form the star at each vertex from the edges given to it. By Lemma~\ref{lem:assign}, the result
+  \item For each way, form the star at each vertex from the edges given to it. By the edge-assignment correspondence, the result
         is a central star decomposition.
   \item Record the set of centers, that is, the vertices that receive at least one edge, and the number of centers.
   \item Group the decompositions by their number of centers, record the number $a_i(P_n)$ of decompositions with
@@ -439,66 +402,32 @@ $P_5$ & 0 & 1 & 10 & 5 & 16 & $x^2 + 10x^3 + 5x^4$ \\
 % -------------------------------------------------------------
 \subsection{Computational Methodology}
 
-Since $P_n$ has $2^{n-1}$ central star decompositions, listing by hand quickly becomes impractical. The decompositions
-of $P_2$ to $P_{20}$ were therefore counted by a single program written in Python~3 (Python Software Foundation~\cite{python}),
-using only its standard library. The program follows Algorithm~\ref{alg:csd}, which carries out the hand procedure on
-the structure of the path itself: it goes through every way of giving each edge to one of its two endpoints and
-collects the vertices that receive an edge as the set of centers (Lemma~\ref{lem:assign}). The algorithm is also based
-on the formula of Conjecture~\ref{conj:main}: for each $n$ it computes the coefficients that the formula gives and
-compares them with the counted ones. The program accepts any $n \ge 2$, but in this study it is run, and its results
-are reported, only for $2 \le n \le 20$. The complete program is given in Appendix~A.
+Since $P_n$ has $2^{n-1}$ central star decompositions by Theorem~\ref{thm:count}, hand computation becomes impractical as $n$ increases. A Python~3 program (Python Software Foundation~\cite{python}) independently enumerates every edge assignment using the edge-assignment correspondence of Caay and Maza~\cite{caay2025}. It counts the distinct assigned endpoints in each decomposition and increments the corresponding coefficient. The complete Algorithm~\ref{alg:csd} and Python implementation are provided in Appendix~A. The conjectured coefficients are calculated separately for comparison and are not used to produce the enumerated polynomials.
 
-\begin{algorithm}[H]
-\setstretch{1.15}
-\caption{CSD polynomial of $P_n$ and the multiplicity of $x = 0$}\label{alg:csd}
-\begin{algorithmic}[1]
-\Require an integer $n \ge 2$ (in this study, $2 \le n \le 20$)
-\Ensure the coefficients $a_1(P_n), \dots, a_n(P_n)$; whether they agree with the formula; the multiplicity $m$ of $x = 0$
-\State $a_i \gets 0$ for $i = 0, 1, \dots, n$
-\ForAll{choices $(r_1, \dots, r_{n-1})$ with $r_k \in \{v_k, v_{k+1}\}$} \Comment{$e_k$ is given to $r_k$}
-  \State $C \gets \{r_1, r_2, \dots, r_{n-1}\}$ \Comment{the set of centers}
-  \State $a_{|C|} \gets a_{|C|} + 1$
-\EndFor
-\State $b_i \gets 0$ for $i = 0, 1, \dots, n$
-\For{$j = 0$ \textbf{to} $\lfloor (n-1)/2 \rfloor$}
-  \State $b_{n-j-1} \gets \binom{n}{2j+1}$ \Comment{the formula of Conjecture~\ref{conj:main}}
-\EndFor
-\State \textit{agree} $\gets$ ($a_i = b_i$ for every $i$)
-\State $m \gets$ the least $i \ge 1$ with $a_i \neq 0$ \Comment{Lemma~\ref{lem:mult}}
-\State \Return $\Pcsd{P_n} = \sum_{i=1}^{n} a_i x^i$, \textit{agree}, $m$
-\end{algorithmic}
-\end{algorithm}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm,
+  proc/.style={draw,rounded corners,align=center,text width=7.2cm,font=\small,minimum height=8mm},
+  dec/.style={diamond,draw,aspect=3,align=center,font=\small,inner sep=1pt},
+  arr/.style={-{Stealth[length=5pt]}}]
+\node[proc] (a) {Input $n$ and initialize $a_i=0$};
+\node[proc,below=of a] (b) {Generate the $2^{n-1}$ endpoint assignments};
+\node[dec,below=of b] (q) {Assignment remaining?};
+\node[proc,below=of q] (c) {Take the next assignment and form the set $C$ of distinct centers};
+\node[proc,below=of c] (d) {Update $a_{|C|}\gets a_{|C|}+1$};
+\node[proc,right=7mm of q,text width=2.3cm] (e) {Return polynomial and lowest nonzero exponent};
+\draw[arr] (a)--(b); \draw[arr] (b)--(q);
+\draw[arr] (q)--node[right,font=\scriptsize]{Yes}(c);
+\draw[arr] (c)--(d);
+\draw[arr] (d.west)--++(-5mm,0)|-(q.west);
+\draw[arr] (q)--node[above,font=\scriptsize]{No}(e);
+\end{tikzpicture}
+\caption{Flowchart of the independent CSD counting procedure.}\label{fig:algorithm}
+\end{figure}
 
-
-
-
-\phantomsection\label{ex:alg}
-For $P_5$, the computation follows Algorithm~\ref{alg:csd}, using the line numbers in Algorithm~\ref{alg:csd}.
-\begin{enumerate}[label=\arabic*.]
-  \item \emph{Lines 2 to 4, for one decomposition.} Take the choice $r_1 = r_2 = v_2$ and $r_3 = r_4 = v_4$; that is,
-        $e_1$ and $e_2$ are given to $v_2$, and $e_3$ and $e_4$ are given to $v_4$. This is No.~11 of
-        Table~\ref{tab:p5}. Line 3 forms the set of centers $C = \{v_2, v_4\}$, so $|C| = 2$, and line 4 adds $1$ to
-        $a_2$.
-  \item \emph{Lines 2 to 5, for all decompositions.} After all $16$ choices, the counts are $a_2 = 1$, $a_3 = 10$,
-        $a_4 = 5$, and $a_1 = a_5 = 0$, so $\Pcsd{P_5} = x^2 + 10x^3 + 5x^4$.
-  \item \emph{Lines 6 to 9, the formula.} The formula gives $b_4 = \binom{5}{1} = 5$, $b_3 = \binom{5}{3} = 10$, and
-        $b_2 = \binom{5}{5} = 1$.
-  \item \emph{Line 10, the comparison.} Since $a_i = b_i$ for every $i$, the counts agree with the formula.
-  \item \emph{Line 11, the multiplicity.} The lowest power with a nonzero coefficient is $x^2$, so $m = 2$, as in
-        \hyperref[ex:root]{the factorization of $\Pcsd{P_5}$ above}.
-\end{enumerate}
-
-
-
-The count is complete and contains no invalid or repeated decompositions: by Lemma~\ref{lem:assign}, every choice in
-line 2 gives exactly one central star decomposition, and different choices give different decompositions. Two checks
-were made on the program. First, its polynomials for $P_2$ to $P_5$ are the same as those obtained by hand in
-Table~\ref{tab:handcount}. Second, for every path from $P_2$ to $P_{20}$ the counts add up to $2^{n-1}$
-(Theorem~\ref{thm:count}). In total, the program counts $2 + 4 + \cdots + 2^{19} = 2^{20} - 2 = 1{,}048{,}574$ central
-star decompositions.
+The program reproduces the hand computations for $P_2$ to $P_5$. For every path investigated, the coefficient sum is $2^{n-1}$, as required by Theorem~\ref{thm:count}. In total, $2^{20}-2=1{,}048{,}574$ decompositions are counted.
 
 \FloatBarrier
-% =============================================================
 \section{\fontsize{12}{14}\selectfont Preliminary Results}
 
 % -------------------------------------------------------------
@@ -558,7 +487,7 @@ For every integer $n \ge 2$,
 that is, $\binom{n}{2j+1}$ central star decompositions of $P_n$ have exactly $n-j-1$ centers.
 \end{conjecture}
 
-\noindent The program tests Conjecture~\ref{conj:main} for each path in the scope of the study, for $2\le n\le20$.
+\noindent The enumerated coefficients agree with Conjecture~\ref{conj:main} for every path in the scope of the study, $2\le n\le20$.
 
 
 
@@ -593,8 +522,10 @@ $n$ & \textbf{Coefficients of $\Pcsd{P_n}$} & \textbf{Entries of row $n$ with od
 % -------------------------------------------------------------
 \subsection{Multiplicity of \texorpdfstring{$x = 0$}{x = 0} as a Root}
 
+A root $r$ of a nonzero polynomial $f(x)$ has multiplicity $m$ when $(x-r)^m$ divides $f(x)$ but $(x-r)^{m+1}$ does not. For $r=0$, writing $f(x)=x^m g(x)$ with $g(0)\ne0$ shows that the multiplicity is the smallest exponent with a nonzero coefficient. For the CSD polynomial this is the minimum number of distinct centers. For instance, $\Pcsd{P_5}=x^2(1+10x+5x^2)$ has zero of multiplicity two.
+
 Table~\ref{tab:mult} gives, for each path, the lowest term of $\Pcsd{P_n}$ and the multiplicity $m$ of $x = 0$ as a
-root, read by line 11 of Algorithm~\ref{alg:csd}. These values answer the second question of the Statement of the
+root, obtained from the lowest nonzero exponent. These values answer the second question of the Statement of the
 Problem for $2 \le n \le 20$.
 
 \begin{table}[h]
