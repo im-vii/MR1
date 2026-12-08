@@ -3,7 +3,7 @@ CSD polynomials of the path graphs P_n (scope of the study: 2 <= n <= 20).
 
 P_n has vertices v_1, ..., v_n and edges e_k = v_k v_(k+1).  In a central
 star decomposition (CSD), every edge is given to one of its two endpoints
-(Lemma 3.1): e_k goes to its left endpoint v_k or to its right endpoint
+(edge-assignment correspondence): e_k goes to its left endpoint v_k or to its right endpoint
 v_(k+1).  The centers of the CSD are the vertices that receive at least one
 edge.
 
